@@ -6,6 +6,8 @@ SAVEHIST=100000
 
 setopt inc_append_history
 
+export TERM="xterm-256color"
+
 # Completion
 fpath=(/usr/share/zsh/site-functions $fpath)
 
