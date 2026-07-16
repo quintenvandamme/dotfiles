@@ -2,4 +2,6 @@
 
 ## Usage
 
+```bash
 stow --adopt .
+```
