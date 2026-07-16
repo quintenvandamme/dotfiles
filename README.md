@@ -1,0 +1,5 @@
+# Dotfiles
+
+## Usage
+
+stow --adopt .
