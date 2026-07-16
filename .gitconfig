@@ -1,3 +1,9 @@
 [user]
 	email = quintenvandamme@proton.me
 	name = quintenvandamme
+[core]
+	editor = nano
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
