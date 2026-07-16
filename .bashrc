@@ -17,7 +17,9 @@ alias update='sudo emerge --ask --verbose --update --deep @world'
 alias full_update="sudo emerge --sync --quiet && sudo emerge --verbose --update --deep @world && flatpak update -y"
 alias dosbox-x="flatpak run com.dosbox_x.DOSBox-X".
 alias scrcpy="scrcpy --video-codec=h265 -m1920 --max-fps=120 -K"
-alias ls="ls -lah --color"
+alias ls="lsd"
+alias la="lsd -lah"
+alias lt="lsd --tree"
 alias stow="stow --adopt ."
 
 # starship

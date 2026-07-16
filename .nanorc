@@ -22,3 +22,4 @@ set nohelp
 
 # Displays useful information e.g. line number and position in the bottom bar.
 set constantshow
+set stateflags # show mode
