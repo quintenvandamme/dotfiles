@@ -1,0 +1,36 @@
+#!/bin/zsh
+# history
+HISTFILE=~/.history
+HISTSIZE=100000
+SAVEHIST=100000
+
+setopt inc_append_history
+
+# Completion
+fpath=(/usr/share/zsh/site-functions $fpath)
+
+autoload -Uz compinit
+compinit
+
+zstyle ':completion:*' menu select
+#zstyle ':completion:*:descriptions' format '%U%B%d%b%u'
+#zstyle ':completion:*:warnings' format '%BSorry, no matches for: %d%b'
+
+# aliases
+alias sync="sudo emerge --sync --quiet"
+alias update='sudo emerge --ask --verbose --update --deep @world'
+alias full_update="sudo emerge --sync --quiet && sudo emerge --verbose --update --deep @world && flatpak update -y"
+alias dosbox-x="flatpak run com.dosbox_x.DOSBox-X".
+alias scrcpy="scrcpy --video-codec=h265 -m1920 --max-fps=120 -K"
+
+# Correction
+setopt correctall
+
+# starship
+
+fastfetch
+
+eval "$(starship init zsh)"
+
+# Highlighting
+source /usr/share/zsh/site-functions/zsh-syntax-highlighting.zsh
