@@ -2,7 +2,6 @@
 
 POKEMON_COLORSCRIPTS_DIR="/tmp/pokemon-colorscripts"
 
-
 echo "Setting up fastfetch\n"
 echo "===================="
 

@@ -1,0 +1,74 @@
+#AB #669900
+#NL #000000
+#AF #d1ff96
+#NB #3f3e3e
+#AL #000000
+#NF #edf0f5
+#G? True
+#R? True
+#B? True
+
+border.width: 1 
+padding.width: 4
+padding.height: 2
+window.client.padding.width: 0
+window.client.padding.height: 0
+window.handle.width: 4
+
+*.active.border.color: #c4a7e7
+*.inactive.border.color: #6e6a86
+
+window.*.grip.bg: parentrelative
+window.*.title.bg: raised  vertical gradient 
+window.*.label.bg: parentrelative
+window.*.button.*.bg: parentrelative
+window.*.handle.bg: raised  vertical gradient 
+window.*.text.justify: center
+
+window.active.title.bg.color: #191724
+window.active.title.bg.colorTo: #191724
+window.active.label.text.color: #e0def4
+window.active.button.*.unpressed.image.color: #c4a7e7
+window.active.button.*.disabled.image.color: #89bb32
+window.active.button.*.hover.image.color: #9bcc4b
+window.active.button.*.pressed.image.color: #334c00
+window.active.handle.bg.color: #669900
+window.active.handle.bg.colorTo: #446600
+
+window.inactive.title.bg.color: #191724
+window.inactive.title.bg.colorTo: #191724
+window.inactive.label.text.color: #e0def4
+window.inactive.button.*.unpressed.image.color: #969799
+window.inactive.button.*.disabled.image.color: #79797b
+window.inactive.button.*.hover.image.color: #edf0f5
+window.inactive.button.*.pressed.image.color: #1f1f1f
+window.inactive.handle.bg.color: #3f3e3e
+window.inactive.handle.bg.colorTo: #2a2929
+
+menu.title.bg: raised  vertical gradient 
+menu.title.bg.color: #e0def4
+menu.title.bg.colorTo: #e0def4
+menu.title.text.color: #d1ff96
+menu.items.bg: raised  diagonal gradient 
+menu.items.bg.color: #191724
+menu.items.bg.colorTo: #191724
+menu.items.text.color: #e0def4
+menu.items.disabled.text.color: #79797b
+menu.items.active.bg: raised  vertical gradient 
+menu.items.active.bg.color: #26233a
+menu.items.active.bg.colorTo: #26233a
+menu.items.active.text.color: #c4a7e7
+menu.items.active.disabled.text.color: #89bb32
+menu.separator.color: #c4a7e7
+menu.separator.padding.width: 0
+menu.separator.width: 1
+
+osd.bg: raised  diagonal gradient 
+osd.bg.color: #191724
+osd.bg.colorTo: #191724
+osd.unhilight.bg: raised  diagonal gradient 
+osd.unhilight.bg.color: #191724
+osd.unhilight.bg.colorTo: #191724
+osd.hilight.bg: raised  diagonal gradient 
+osd.hilight.bg.color: #c4a7e7
+osd.hilight.bg.colorTo: #c4a7e7

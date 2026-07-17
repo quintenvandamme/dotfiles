@@ -1,7 +1,9 @@
 # /etc/skel/.bashrc
 
-# EXPORT
+# Exports
 export TERM="xterm-256color"
+export EDITOR=hx
+export VISUAL=hx
 
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
@@ -23,6 +25,8 @@ alias lt="lsd --tree"
 alias stow="stow --adopt ."
 alias tmux-source="tmux source-file ~/.config/tmux/tmux.conf"
 alias tmux="tmux new-session -s tmux-session"
+alias firefox="firefox-bin"
+alias brave="flatpak run com.brave.Browser"
 
 # starship
 

@@ -1,0 +1,12 @@
+# ensure relevant portals are launched
+/usr/libexec/xdg-desktop-portal-gtk -r &
+/usr/libexec/xdg-document-portal -r &
+/usr/libexec/flatpak-portal --no-idle-exit -r &
+sh -c 'sleep 5;exec /usr/libexec/xdg-desktop-portal -r' &
+sh -c 'sleep 5;exec /usr/libexec/xdg-desktop-portal-wlr -r' &
+
+wlr-randr --output DP-3 --mode 2560x1440@165.000000Hz
+swaybg -i ~/Downloads/contour-line.png &
+#sfwbar &
+waybar &
+flatpak run com.protonvpn.www --start-minimized &
