@@ -16,8 +16,8 @@ set autoindent
 set linenumbers
 
 set minibar
-set numbercolor white,black
-set titlecolor white,black
+set numbercolor white,normal
+set titlecolor white,normal
 set nohelp
 
 # Displays useful information e.g. line number and position in the bottom bar.

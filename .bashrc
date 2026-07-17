@@ -21,6 +21,8 @@ alias ls="lsd"
 alias la="lsd -lah"
 alias lt="lsd --tree"
 alias stow="stow --adopt ."
+alias tmux-source="tmux source-file ~/.config/tmux/tmux.conf"
+alias tmux="tmux new-session -s tmux-session"
 
 # starship
 
