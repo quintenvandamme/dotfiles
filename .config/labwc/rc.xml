@@ -270,8 +270,13 @@
     <keybind key="A-S-Tab">
       <action name="PreviousWindow"/>
     </keybind>
+    <!--
     <keybind key="W-Return">
       <action name="Execute" command="lab-sensible-terminal"/>
+    </keybind>
+    -->
+    <keybind key="W-Return">
+      <action name="Execute" command="kitty"/>
     </keybind>
     <keybind key="A-F4">
       <action name="Close"/>
@@ -283,7 +288,7 @@
       <action name="ToggleMaximize"/>
     </keybind>
     <keybind key="W-d">
-      <action name="Execute" command="rofi -modes 'run,ssh' -show run"/>
+      <action name="Execute" command="rofi -show drun"/>
     </keybind>
     <keybind key="W-Left">
       <action name="SnapToEdge" direction="left" combine="yes"/>
@@ -616,6 +621,7 @@
       <!-- <sendEventsMode>yes</sendEventsMode> -->
       <!-- <calibrationMatrix>1 0 0 0 1 0</calibrationMatrix> -->
       <scrollFactor>1.0</scrollFactor>
+      <naturalScroll/>
     </device>
   </libinput>
   <!--

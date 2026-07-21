@@ -13,6 +13,10 @@ HISTFILE=~/.history
 HISTSIZE=100000
 SAVEHIST=100000
 
+# Python venv's
+
+export PYTHONPATH="${PYTHONPATH}:/home/quinten/hass-cli-venv/lib/python-3.14.6/site-packages/"
+
 # aliases
 alias sync="sudo emerge --sync --quiet"
 alias update='sudo emerge --ask --verbose --update --deep @world'
