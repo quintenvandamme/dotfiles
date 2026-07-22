@@ -43,36 +43,39 @@
     <maximizedDecoration>titlebar</maximizedDecoration>
     <dropShadows>no</dropShadows>
     <dropShadowsOnTiled>no</dropShadowsOnTiled>
+    <font name="Geist Mono" size="10" weight="bold" />
+<!--
     <font place="ActiveWindow">
-      <name>sans</name>
+      <name>Geist Mono</name>
       <size>10</size>
       <slant>normal</slant>
-      <weight>normal</weight>
+      <weight>bold</weight>
     </font>
     <font place="InactiveWindow">
-      <name>sans</name>
+      <name>Geist Mono</name>
       <size>10</size>
       <slant>normal</slant>
-      <weight>normal</weight>
+      <weight>bold</weight>
     </font>
     <font place="MenuHeader">
-      <name>sans</name>
+      <name>Geist Mono</name>
       <size>10</size>
       <slant>normal</slant>
-      <weight>normal</weight>
+      <weight>bold</weight>
     </font>
     <font place="MenuItem">
-      <name>sans</name>
+      <name>Geist Mono</name>
       <size>10</size>
       <slant>normal</slant>
-      <weight>normal</weight>
+      <weight>bold</weight>
     </font>
     <font place="OnScreenDisplay">
-      <name>sans</name>
+      <name>Geist Mono</name>
       <size>10</size>
       <slant>normal</slant>
-      <weight>normal</weight>
+      <weight>bold</weight>
     </font>
+-->
   </theme>
   <windowSwitcher preview="yes" outlines="yes" unshade="yes">
     <osd show="yes" style="classic" output="all" thumbnailLabelFormat="%T"/>
@@ -271,7 +274,7 @@
       <action name="PreviousWindow"/>
     </keybind>
     <keybind key="W-Return">
-      <action name="Execute" command="lab-sensible-terminal"/>
+      <action name="Execute" command="kitty"/>
     </keybind>
     <keybind key="A-F4">
       <action name="Close"/>

@@ -5,6 +5,9 @@ export TERM="xterm-256color"
 export EDITOR=hx
 export VISUAL=hx
 
+# Python venv's
+export PYTHONPATH="${PYTHONPATH}:/home/quinten/hass-cli-venv/lib/python-3.14.6/site-packages/"
+
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 

@@ -2,8 +2,8 @@
 
 * {
     /* `otf-font-awesome` is required to be installed for icons */
-    font-family: Liberation Mono, FontAwesome, Roboto, Helvetica, Arial, sans-serif;
-
+    font-family: Geist Mono, FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    font-weight: bold;
     font-size: 13px;
 }
 
