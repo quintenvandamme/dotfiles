@@ -3,5 +3,5 @@
 ## Usage
 
 ```bash
-stow --adopt .
+stow --adopt -t $HOME .
 ```

@@ -6,7 +6,7 @@ ROOT_CONFIG_DIR="/root/.config"
 echo "Installing extra software\n"
 echo "========================="
 
-sudo emerge sys-apps/lsd app-editors/helix app-misc/tmux
+sudo emerge sys-apps/eza app-editors/helix app-misc/tmux
 
 sudo mkdir -p "${ROOT_CONFIG_DIR}"
 

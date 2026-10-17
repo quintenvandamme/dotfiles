@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+gearlever=(flatpak run it.mijorus.gearlever)
+
+"${gearlever[@]}" --list-updates |
+  cut -d ']' -f2 |
+  tr -d '[:blank:]' |
+  while IFS= read -r app; do
+    [[ -z "$app" ]] && continue
+
+    if [[ "$app" == *.appimage ]]; then
+      "${gearlever[@]}" --update -y "$app"
+    elif [[ "$app" == "Noupdatesavailable" ]]; then
+        printf 'No updates available.\n' >&2
+    else
+      printf 'Skipping unsupported entry: %s\n' "$app" >&2
+    fi
+  done
