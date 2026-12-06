@@ -1,0 +1,91 @@
+# ansible/host_vars/zenook.yml -- Variables for host zenbook
+---
+
+gentoo_user: "quinten"
+gentoo_root_user: "root"
+gentoo_default_shell: "/bin/fish"
+
+gentoo_eselect_remotes:
+    - name: "gentoo"
+      type: "git"
+      uri: "https://github.com/gentoo-mirror/gentoo"
+      openpgp: "no"
+    - name: "guru"
+      type: "git"
+      uri: "https://github.com/gentoo-mirror/guru.git"
+      openpgp: "no"
+    - name: "librewolf"
+      type: "git"
+      uri: "https://codeberg.org/librewolf/gentoo.git"
+      openpgp: "no"
+
+gentoo_packages:
+    - "dev-vcs/git"
+    - "app-misc/fastfetch"
+    - "www-client/firefox-bin"
+    - "www-client/librewolf-bin"
+    - "sys-apps/flatpak"
+    - "sys-apps/eza"
+    - "net-im/discord"
+    - "net-misc/nextcloud-client"
+    - "kde-apps/konsole"
+    - "kde-apps/kate"
+    - "kde-apps/gwenview"
+    - "kde-apps/dolphin"
+    - "kde-apps/ark"
+    - "app-shells/fish"
+    - "app-shells/starship"
+    - "app-text/highlight"
+    - "kde-plasma/discover"
+    - "app-eselect/eselect-repository"
+    - "app-editors/neovim"
+    - "app-editors/vscode"
+    - "app-emulation/vagrant"
+    - "app-emulation/virtualbox"
+    - "app-emulation/virtualbox-additions"
+    - "app-emulation/virtualbox-extpack-oracle"
+    - "app-emulation/virtualbox-modules"
+    - "sys-power/power-profiles-daemon"
+    - "app-admin/stow"
+    - "app-admin/sudo"
+
+cargo_packages:
+    - "r-matrix"
+    - "tree-sitter-cli"
+
+flatpak_remotes:
+    - name: "flathub"
+      url: "https://dl.flathub.org/repo/flathub.flatpakrepo"
+      method: "system"
+    - name: "ladybird"
+      url: "https://flatpak.ladybird.org/ladybird.flatpakrepo"
+      method: "user"
+    - name: "sonora"
+      url: "https://sonorahq.github.io/sonora/sonora.flatpakrepo"
+      method: "user"
+
+flatpak_flathub_packages:
+    - "com.protonvpn.www"
+    - "it.mijorus.gearlever"
+    - "md.obsidian.Obsidian"
+    - "org.libreoffice.LibreOffice"
+
+flatpak_custom_packages:
+    - name: "org.ladybird.Ladybird"
+      remote: "ladybird"
+      method: "user"
+    - name: "io.github.nolight132.sonora"
+      remote: "sonora"
+      method: "user"
+
+git_ssh_key_path: "/home/{{ gentoo_user }}/.ssh/quinten"
+
+git_repos:
+    - name: "dotfiles"
+      branch: "main"
+      key: "{{ git_ssh_key_path }}"
+      url: "ssh://git@codeberg.org/quintenvandamme/dotfiles.git"
+    - name: "KDE-Rounded-Corners"
+      branch: "main"
+      key: "{{ git_ssh_key_path }}"
+      url: "git@github.com:matinlotfali/KDE-Rounded-Corners.git"

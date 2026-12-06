@@ -1,0 +1,62 @@
+# ansible/roles/flatpak/tasks/main.yml
+---
+- name: "Add flatpak remotes"
+  become: "{{ item.method == 'user' }}"
+  become_user: "{{ gentoo_user }}"
+  community.general.flatpak_remote:
+    name: "{{ item.name }}"
+    state: present
+    flatpakrepo_url: "{{ item.url }}"
+    method: "{{ item.method }}"
+  with_items: "{{ flatpak_remotes }}"
+  tags: flatpak
+
+- name: "Install flatpak packages from flathub"
+  community.general.flatpak:
+    name: "{{ flatpak_flathub_packages }}"
+    state: present
+  tags:
+    - flatpak
+    - flathub
+
+- name: "Install custom flatpak packages"
+  become: "{{ item.method == 'user' }}"
+  become_user: "{{ gentoo_user }}"
+  community.general.flatpak:
+    name: "{{ item.name }}"
+    remote: "{{ item.remote }}"
+    method: "{{ item.method }}"
+    state: present
+  with_items: "{{ flatpak_custom_packages }}"
+  tags: flatpak
+
+- name: "Update flatpak applications and runtimes"
+  tags:
+    - flatpak
+    - update
+  block:
+    - name: "Update all installed (system) Flatpak applications and runtimes"
+      tags:
+        - flatpak
+        - update
+      ansible.builtin.command:
+        argv:
+          - flatpak
+          - update
+          - --noninteractive
+      register: flatpak_update
+      changed_when: "'Nothing to update.' not in flatpak_update.stdout"
+      become: true
+
+    - name: "Update all installed (user) Flatpak applications and runtimes"
+      tags:
+        - flatpak
+        - update
+      ansible.builtin.command:
+        argv:
+          - flatpak
+          - update
+          - --user
+          - --noninteractive
+      register: flatpak_update
+      changed_when: "'Nothing to update.' not in flatpak_update.stdout"

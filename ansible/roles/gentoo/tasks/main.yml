@@ -1,0 +1,210 @@
+# ansible/roles/gentoo/tasks/main.yml
+---
+
+- name: "Configure eselect repos"
+  tags:
+    - gentoo
+  block:
+    - name: "Create repos.conf directory"
+      ansible.builtin.file:
+        path: "/etc/portage/repos.conf"
+        owner: "{{ gentoo_root_user }}"
+        group: "{{ gentoo_root_user }}"
+        state: directory
+        mode: "755"
+        recurse: true
+      tags: gentoo
+
+    - name: "Copy eselect-repo.conf"
+      ansible.builtin.template:
+        src: "eselect-repo.conf"
+        dest: "/etc/portage/repos.conf/eselect-repo.conf"
+        owner: "{{ gentoo_root_user }}"
+        group: "{{ gentoo_root_user }}"
+        mode: '0644'
+      tags: gentoo
+
+- name: "Copy portage package.use files"
+  ansible.builtin.copy:
+    src: "package.use/"
+    dest: "/etc/portage/package.use/"
+    owner: "{{ gentoo_root_user }}"
+    group: "{{ gentoo_root_user }}"
+    mode: '0755'
+  become: true
+  tags:
+    - portage
+    - gentoo
+
+- name: "Ensure the necessary packages are installed"
+  community.general.portage:
+    package: "{{ gentoo_packages }}"
+    state: present
+  tags:
+    - portage
+    - gentoo
+
+- name: "Ensure the necessary cargo packages are installed"
+  community.general.cargo:
+    name: "{{ cargo_packages }}"
+    state: present
+  tags:
+    - cargo
+    - gentoo
+
+- name: "Configure ssh keys"
+  tags: gentoo
+  block:
+    - name: "Create .ssh directory"
+      ansible.builtin.file:
+        path: "/home/{{ gentoo_user }}/.ssh"
+        owner: "{{ gentoo_user }}"
+        group: "{{ gentoo_user }}"
+        state: directory
+        mode: "700"
+        recurse: true
+      tags: gentoo
+
+    - name: "Install public SSH keys"
+      ansible.builtin.copy:
+        content: "{{ item.public_key }}"
+        dest: "/home/{{ gentoo_user }}/.ssh/{{ item.name }}.pub"
+        owner: "{{ gentoo_user }}"
+        group: "{{ gentoo_user }}"
+        mode: '0644'
+      loop: "{{ ssh_keys }}"
+
+    - name: "Install private SSH keys"
+      ansible.builtin.copy:
+        content: "{{ item.private_key | replace('\r\n', '\n') | trim }}\n"
+        dest: "/home/{{ gentoo_user }}/.ssh/{{ item.name }}"
+        owner: "{{ gentoo_user }}"
+        group: "{{ gentoo_user }}"
+        mode: '0600'
+      loop: "{{ ssh_keys }}"
+
+- name: "Configure shell"
+  tags: gentoo
+  block:
+    - name: "Set the default shell to {{ gentoo_default_shell }} for user {{ gentoo_user }}"
+      ansible.builtin.user:
+        name: "{{ gentoo_user }}"
+        shell: "{{ gentoo_default_shell }}"
+      become: true
+      tags: gentoo
+
+    - name: "Set the default shell to {{ gentoo_default_shell }} for user {{ gentoo_root_user }}"
+      ansible.builtin.user:
+        name: "{{ gentoo_root_user }}"
+        shell: "{{ gentoo_default_shell }}"
+      become: true
+      tags: gentoo
+
+- name: "Clone git repo's"
+  ansible.builtin.include_role:
+    name: git
+  tags:
+    - gentoo
+    - git
+
+- name: "Install dotfiles"
+  tags:
+    - gentoo
+    - stow
+  ansible.builtin.command:
+    cmd: "stow --target=/home/{{ gentoo_user }} --verbose=1 ."
+    chdir: "/home/{{ gentoo_user }}/dotfiles"
+  register: stow_result
+  changed_when: "'LINK:' in stow_result.stdout"
+  become: true
+  become_user: "{{ gentoo_user }}"
+
+- name: "Configure firefox/librewolf"
+  tags:
+    - gentoo
+    - firefox
+    - librewolf
+  block:
+    - name: "Find directories ending in default-release"
+      ansible.builtin.find:
+        paths:
+          - "/home/{{ gentoo_user }}/.config/librewolf/librewolf"
+          - "/home/{{ gentoo_user }}/.config/mozilla/firefox"
+        patterns: "*default-release"
+        file_type: directory
+      register: release_dirs
+      tags:
+        - gentoo
+        - firefox
+        - librewolf
+
+
+    - name: "Create chrome directory"
+      ansible.builtin.file:
+        path: "{{ item.path }}/chrome/"
+        owner: "{{ gentoo_user }}"
+        group: "{{ gentoo_user }}"
+        state: directory
+        mode: "755"
+        recurse: true
+      loop: "{{ release_dirs.files }}"
+      tags:
+        - gentoo
+        - firefox
+        - librewolf
+
+    - name: "Copy userChrome.css file to the default firefox/librewolf profile"
+      ansible.builtin.copy:
+        src: "firefox/userChrome.css"
+        dest: "{{ item.path }}/chrome/"
+        owner: "{{ gentoo_user }}"
+        group: "{{ gentoo_user }}"
+        mode: '0755'
+      loop: "{{ release_dirs.files }}"
+      tags:
+        - gentoo
+        - firefox
+        - librewolf
+
+- name: "Update cargo packages"
+  community.general.cargo:
+    name: "{{ cargo_packages }}"
+    state: latest
+  tags:
+    - update
+    - cargo
+    - gentoo
+
+- name: "Update system"
+  tags:
+    - update
+    - portage
+    - gentoo
+  block:
+    - name: "Sync repositories"
+      community.general.portage:
+        sync: true
+      tags:
+        - update
+        - portage
+        - portage-sync
+        - gentoo
+
+    - name: "Update world"
+      community.general.portage:
+        package: '@world'
+        update: true
+        deep: true
+        verbose: true
+      tags:
+        - update
+        - portage
+        - gentoo
+
+    - name: Remove unneeded packages
+      community.general.portage:
+        depclean: true
+      tags:
+        - update
+        - portage
+        - gentoo

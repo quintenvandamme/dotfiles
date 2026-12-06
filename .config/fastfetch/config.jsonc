@@ -1,39 +1,27 @@
 {
-  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "$schema": "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/2.66.0/doc/json_schema.json",
   "logo": {
-        "type": "command-raw",
-        "source": "pokemon-colorscripts --no-title -sn kyurem"
+    "type": "builtin",
+    "source": "Gentoo_small"
   },
-
+  "display": {
+    "color": {
+      "keys": "#4c4cfa"
+    }
+  },
   "modules": [
     "title",
     "separator",
     "os",
-    "host",
     "kernel",
-    "uptime",
     "packages",
     "shell",
-    "display",
-    "de",
-    "wm",
-    "wmtheme",
-    "theme",
-    "icons",
-    "font",
-    "cursor",
     "terminal",
-    "terminalfont",
     "cpu",
-    "gpu",
-    "memory",
-    "swap",
-    "disk",
-    "localip",
-    "battery",
-    "poweradapter",
-    "locale",
-    "break",
-    "colors"
+    {
+      "type": "gpu",
+      "key": "GPU"
+    },
+    "memory"
   ]
 }

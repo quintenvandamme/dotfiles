@@ -3,6 +3,7 @@
 /scripts
 /programs
 /gentoo
+/ansible
 .bak
 README.md
 /kernel

@@ -1,0 +1,14 @@
+# ansible/inventory.yml -- host inventory
+---
+
+all:
+  vars:
+    ansible_user: quinten
+    ansible_python_interpreter: /usr/bin/python3
+    ansible_become: true
+  children:
+    thuis:
+      hosts:
+        zenbook:
+          ansible_host: localhost
+          ansible_connection: local

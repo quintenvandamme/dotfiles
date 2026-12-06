@@ -1,0 +1,10 @@
+# ansible/site.yml -- main playbook for the lab environment
+---
+- name: "Configure zenbook"
+  hosts: zenbook
+  gather_facts: false
+  become: true
+  roles:
+    - gentoo
+    - appimage
+    - flatpak

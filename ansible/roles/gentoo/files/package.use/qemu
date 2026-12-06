@@ -1,0 +1,1 @@
+app-emulation/qemu aio filecaps gnutls hmp jpeg oss pin-upstream-blobs png slirp vhost-net vnc fuse ncurses nls opengl pipewire sdl sdl-image ssh usb virtfs wayland xattr zstd spice  QEMU_SOFTMMU_TARGETS: x86_64 QEMU_USER_TARGETS: x86_64

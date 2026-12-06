@@ -1,0 +1,63 @@
+# btop Breeze Light theme
+# Adapted from the Breeze Light Konsole color scheme
+
+# Main background and text
+theme[main_bg]="#FAFAFA"
+theme[main_fg]="#383A42"
+
+# Titles and highlights
+theme[title]="#383A42"
+theme[hi_fg]="#0070D4"
+theme[selected_bg]="#0070D4"
+theme[selected_fg]="#FFFFFF"
+
+# Inactive text and miscellaneous process colors
+theme[inactive_fg]="#44424C"
+theme[proc_misc]="#0070D4"
+
+# Box outlines and dividers
+theme[cpu_box]="#44424C"
+theme[mem_box]="#44424C"
+theme[net_box]="#44424C"
+theme[proc_box]="#44424C"
+theme[div_line]="#44424C"
+
+# Temperature graph
+theme[temp_start]="#50A050"
+theme[temp_mid]="#C28402"
+theme[temp_end]="#E4564A"
+
+# CPU graph
+theme[cpu_start]="#0070D4"
+theme[cpu_mid]="#1484C0"
+theme[cpu_end]="#E4564A"
+
+# Memory/disk free meter
+theme[free_start]="#50A050"
+theme[free_mid]="#64A064"
+theme[free_end]="#C28402"
+
+# Memory/disk cached meter
+theme[cached_start]="#0A96B4"
+theme[cached_mid]="#1EAAA0"
+theme[cached_end]="#00AAC8"
+
+# Memory/disk available meter
+theme[available_start]="#0070D4"
+theme[available_mid]="#1484C0"
+theme[available_end]="#C28402"
+
+# Memory/disk used meter
+theme[used_start]="#50A050"
+theme[used_mid]="#C28402"
+theme[used_end]="#E4564A"
+
+# Download graph
+theme[download_start]="#0070D4"
+theme[download_mid]="#1484C0"
+theme[download_end]="#0A96B4"
+
+# Upload graph
+theme[upload_start]="#A626A4"
+theme[upload_mid]="#885488"
+theme[upload_end]="#BA0EB8"

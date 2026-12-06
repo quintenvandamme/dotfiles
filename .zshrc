@@ -44,8 +44,6 @@ setopt correctall
 
 # starship
 
-fastfetch
-
 eval "$(starship init zsh)"
 
 # Highlighting

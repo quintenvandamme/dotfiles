@@ -1,2 +1,4 @@
 .themes
 *.bak
+.venv
+.vault_pass

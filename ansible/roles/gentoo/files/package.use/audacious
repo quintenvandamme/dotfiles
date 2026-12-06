@@ -1,0 +1,2 @@
+media-sound/audacious qt6 -gtk
+media-plugins/audacious-plugins qt6 -gtk pipewire qtmedia mp3 aac bs2b cue ffmpeg flac lame libnotify libsamplerate opengl scrobbler sdl sndfile vorbis wavpack wayland

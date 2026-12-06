@@ -1,0 +1,12 @@
+[Common]
+OutlineEnabled=false
+OutlineIntensity=OutlineOff
+RoundedCorners=false
+ShadowSize=ShadowSmall
+ShadowStrength=128
+
+[Style]
+MenuOpacity=71
+
+[Windeco]
+DrawBackgroundGradient=true

@@ -1,0 +1,71 @@
+# ansible/roles/appimage/tasks/main.yml
+---
+
+- name: "Update installed appimages"
+  tags:
+    - update
+    - appimage
+  block:
+    - name: "List available Gear Lever updates"
+      ansible.builtin.command:
+        argv:
+          - flatpak
+          - run
+          - it.mijorus.gearlever
+          - --list-updates
+      register: gearlever_update_list
+      changed_when: false
+      tags:
+        - update
+        - appimage
+
+    - name: "Parse update entries"
+      ansible.builtin.set_fact:
+        gearlever_updates: >-
+          {{
+            gearlever_update_list.stdout
+            | regex_findall(']([^\n]*)')
+            | map('regex_replace', '[ \t\r\f\v]', '')
+            | list
+          }}
+      tags:
+        - update
+        - appimage
+
+    - name: "Update supported AppImages"
+      ansible.builtin.command:
+        argv:
+          - flatpak
+          - run
+          - it.mijorus.gearlever
+          - --update
+          - -y
+          - "{{ item }}"
+      loop: "{{ gearlever_updates }}"
+      changed_when: true
+      when:
+        - item | length > 0
+        - item is match('.*\.appimage$')
+      tags:
+        - update
+        - appimage
+
+    - name: "Report when no updates are available"
+      ansible.builtin.debug:
+        msg: "No updates available."
+      when: "'Noupdatesavailable' in gearlever_updates"
+      tags:
+        - update
+        - appimage
+
+    - name: "Report unsupported entries"
+      ansible.builtin.debug:
+        msg: "Skipping unsupported entry: {{ item }}"
+      loop: "{{ gearlever_updates }}"
+      when:
+        - item | length > 0
+        - item != "Noupdatesavailable"
+        - item is not match('.*\.appimage$')
+      tags:
+        - update
+        - appimage

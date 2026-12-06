@@ -33,6 +33,4 @@ alias brave="flatpak run com.brave.Browser"
 
 # starship
 
-fastfetch
-
 eval "$(starship init bash)"
