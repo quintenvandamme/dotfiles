@@ -1,0 +1,25 @@
+include /usr/share/nano/*.nanorc
+
+# Set the tab size to 4 spaces (default is usually 8)
+set tabsize 4
+
+# Convert typed tabs into spaces
+set tabstospaces
+
+# Allows you to highlight text (CTRL+SHIFT+ARROW) and delete it with backspace.
+set zap
+
+# Automatically indent new lines to match the previous line's indentation
+set autoindent
+
+# Display line numbers on the left side of the screen
+set linenumbers
+
+set minibar
+set numbercolor blue,normal
+set titlecolor blue,normal
+set nohelp
+
+# Displays useful information e.g. line number and position in the bottom bar.
+set constantshow
+set stateflags # show mode

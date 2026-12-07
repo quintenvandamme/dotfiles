@@ -78,8 +78,24 @@ flatpak_custom_packages:
       remote: "sonora"
       method: "user"
 
-git_ssh_key_path: "/home/{{ gentoo_user }}/.ssh/quinten"
+flatpak_custom_package_files:
+  - name: "com.hypixel.HytaleLauncher"
+    url: "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-latest.flatpak"
 
+appimage_dir: "/home/{{ gentoo_user }}/.local/bin/"
+appimage_packages:
+  - name: "vscodium.appimage"
+    url: https://github.com/VSCodium/vscodium/releases
+    asset_name: "*x86_64.AppImage"
+  - name: "wordcraft.appimage"
+    url: https://github.com/storytold/wordcraft/releases
+    asset_name: "*x86_64.AppImage"
+  - name: "pdfcraft.appimage"
+    url: https://github.com/storytold/pdfcraft/releases
+    asset_name: "*x86_64.AppImage"
+
+git_dir: "/home/{{ gentoo_user }}/git"
+git_ssh_key_path: "/home/{{ gentoo_user }}/.ssh/quinten"
 git_repos:
     - name: "dotfiles"
       branch: "main"

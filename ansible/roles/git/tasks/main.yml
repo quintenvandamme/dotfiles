@@ -6,7 +6,7 @@
   block:
     - name: "Create git directory"
       ansible.builtin.file:
-        path: "/home/{{ gentoo_user }}/git"
+        path: "{{ git_dir }}"
         owner: "{{ gentoo_user }}"
         group: "{{ gentoo_user }}"
         state: directory
@@ -16,7 +16,7 @@
 
     - name: "Check whether git repo destinations exist"
       ansible.builtin.stat:
-        path: "/home/{{ gentoo_user }}/git/{{ item.name }}"
+        path: "{{ git_dir }}/{{ item.name }}"
       loop: "{{ git_repos }}"
       register: git_repo_checks
       become: true
@@ -26,7 +26,7 @@
     - name: "Clone git repos that are not already present"
       ansible.builtin.git:
         repo: "{{ item.item.url }}"
-        dest: "/home/{{ gentoo_user }}/git/{{ item.item.name }}"
+        dest: "{{ git_dir }}/{{ item.item.name }}"
         version: "{{ item.item.branch }}"
         key_file: "{{ item.item.key }}"
         accept_hostkey: true

@@ -107,17 +107,44 @@
     - gentoo
     - git
 
-- name: "Install dotfiles"
+- name: "Install dotfiles for user {{ gentoo_user }}"
   tags:
     - gentoo
     - stow
   ansible.builtin.command:
     cmd: "stow --target=/home/{{ gentoo_user }} --verbose=1 ."
-    chdir: "/home/{{ gentoo_user }}/dotfiles"
+    chdir: "{{ git_dir }}/dotfiles"
   register: stow_result
-  changed_when: "'LINK:' in stow_result.stdout"
   become: true
   become_user: "{{ gentoo_user }}"
+  changed_when: "'LINK:' in stow_result.stdout"
+
+- name: "Configure dotfile for {{ gentoo_root_user }}"
+  tags:
+    - gentoo
+    - stow
+  block:
+      - name: "Ensure {{ gentoo_root_user }} config directory exists"
+        ansible.builtin.file:
+          path: /root/.config
+          state: directory
+          owner: "{{ gentoo_root_user }}"
+          group: "{{ gentoo_root_user }}"
+          mode: "0755"
+        tags:
+          - gentoo
+          - stow
+
+      - name: "Install dotfiles for {{ gentoo_root_user }}"
+        tags:
+          - gentoo
+          - stow
+        ansible.builtin.command:
+          cmd: "stow --target=/root --verbose=1 root"
+          chdir: "{{ git_dir }}/dotfiles"
+        register: stow_result
+        become: true
+        changed_when: "'LINK:' in stow_result.stdout"
 
 - name: "Configure firefox/librewolf"
   tags:
@@ -137,7 +164,6 @@
         - gentoo
         - firefox
         - librewolf
-
 
     - name: "Create chrome directory"
       ansible.builtin.file:

@@ -28,7 +28,35 @@
     method: "{{ item.method }}"
     state: present
   with_items: "{{ flatpak_custom_packages }}"
-  tags: flatpak
+  tags:
+    - flatpak
+    - custom
+
+- name: "Download custom local flatpak files"
+  become: true
+  become_user: "{{ gentoo_user }}"
+  ansible.builtin.get_url:
+    url: "{{ item.url }}"
+    dest: "/tmp/{{ item.name }}.flatpak"
+    mode: "0777"
+  loop: "{{ flatpak_custom_package_files }}"
+  loop_control:
+    label: "{{ item.name }}"
+  tags:
+    - flatpak
+    - custom
+    - local
+
+- name: "Install custom local flatpak files"
+  community.general.flatpak:
+    name: "{{ item.name }}"
+    from_file: "/tmp/{{ item.name }}.flatpak"
+    state: present
+  with_items: "{{ flatpak_custom_package_files }}"
+  tags:
+    - flatpak
+    - custom
+    - local
 
 - name: "Update flatpak applications and runtimes"
   tags:
@@ -36,6 +64,8 @@
     - update
   block:
     - name: "Update all installed (system) Flatpak applications and runtimes"
+      become: true
+      become_user: "{{ gentoo_user }}"
       tags:
         - flatpak
         - update
@@ -46,9 +76,10 @@
           - --noninteractive
       register: flatpak_update
       changed_when: "'Nothing to update.' not in flatpak_update.stdout"
-      become: true
 
     - name: "Update all installed (user) Flatpak applications and runtimes"
+      become: true
+      become_user: "{{ gentoo_user }}"
       tags:
         - flatpak
         - update

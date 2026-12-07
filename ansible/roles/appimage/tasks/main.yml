@@ -1,71 +1,43 @@
 # ansible/roles/appimage/tasks/main.yml
 ---
 
-- name: "Update installed appimages"
+- name: "Ensure the necessary packages are installed"
+  community.general.appimage:
+    name: "{{ item.name }}"
+    url: "{{ item.url }}"
+    state: latest
+    asset_name: "{{ item.asset_name }}"
+    install_dir: "{{ appimage_dir }}"
+  with_items: "{{ appimage_packages }}"
   tags:
-    - update
     - appimage
-  block:
-    - name: "List available Gear Lever updates"
-      ansible.builtin.command:
-        argv:
-          - flatpak
-          - run
-          - it.mijorus.gearlever
-          - --list-updates
-      register: gearlever_update_list
-      changed_when: false
-      tags:
-        - update
-        - appimage
+    - update
 
-    - name: "Parse update entries"
-      ansible.builtin.set_fact:
-        gearlever_updates: >-
-          {{
-            gearlever_update_list.stdout
-            | regex_findall(']([^\n]*)')
-            | map('regex_replace', '[ \t\r\f\v]', '')
-            | list
-          }}
-      tags:
-        - update
-        - appimage
+- name: Ensure AppImages belong to the desktop user
+  become: true
+  ansible.builtin.file:
+    path: "{{ appimage_dir }}"
+    owner: "{{ gentoo_user }}"
+    group: "{{ gentoo_user }}"
+    recurse: true
+  tags:
+    - appimage
+    - update
 
-    - name: "Update supported AppImages"
-      ansible.builtin.command:
-        argv:
-          - flatpak
-          - run
-          - it.mijorus.gearlever
-          - --update
-          - -y
-          - "{{ item }}"
-      loop: "{{ gearlever_updates }}"
-      changed_when: true
-      when:
-        - item | length > 0
-        - item is match('.*\.appimage$')
-      tags:
-        - update
-        - appimage
-
-    - name: "Report when no updates are available"
-      ansible.builtin.debug:
-        msg: "No updates available."
-      when: "'Noupdatesavailable' in gearlever_updates"
-      tags:
-        - update
-        - appimage
-
-    - name: "Report unsupported entries"
-      ansible.builtin.debug:
-        msg: "Skipping unsupported entry: {{ item }}"
-      loop: "{{ gearlever_updates }}"
-      when:
-        - item | length > 0
-        - item != "Noupdatesavailable"
-        - item is not match('.*\.appimage$')
-      tags:
-        - update
-        - appimage
+- name: "Integrate all AppImages"
+  become: true
+  become_user: "{{ gentoo_user }}"
+  ansible.builtin.command:
+    argv:
+      - flatpak
+      - run
+      - it.mijorus.gearlever
+      - --integrate
+      - "{{ appimage_dir }}/{{ item.name }}"
+    stdin: "y"
+  with_items: "{{ appimage_packages }}"
+  register: gearlever_integrate
+  changed_when: gearlever_integrate.rc == 0
+  tags:
+    - appimage
+    - update
