@@ -17,16 +17,25 @@
 
     - name: "Copy eselect-repo.conf"
       ansible.builtin.template:
-        src: "eselect-repo.conf"
+        src: "etc/portage/repos.conf/eselect-repo.conf"
         dest: "/etc/portage/repos.conf/eselect-repo.conf"
         owner: "{{ gentoo_root_user }}"
         group: "{{ gentoo_root_user }}"
         mode: '0644'
       tags: gentoo
 
+- name: "Configure make.conf"
+  ansible.builtin.template:
+    src: "etc/portage/make.conf"
+    dest: "/etc/portage/make.conf"
+    owner: "{{ gentoo_root_user }}"
+    group: "{{ gentoo_root_user }}"
+    mode: '0644'
+  tags: gentoo
+
 - name: "Copy portage package.use files"
   ansible.builtin.copy:
-    src: "package.use/"
+    src: "etc/portage/package.use/"
     dest: "/etc/portage/package.use/"
     owner: "{{ gentoo_root_user }}"
     group: "{{ gentoo_root_user }}"
@@ -50,6 +59,19 @@
     state: present
   tags:
     - cargo
+    - rust
+    - gentoo
+
+- name: "Ensure the necessary pipx packages are installed"
+  community.general.pipx:
+    name: "{{ item.name }}"
+    install_deps: "{{ item.install_deps }}"
+    state: install
+  with_items: "{{ pipx_packages }}"
+  tags:
+    - pipx
+    - pip
+    - python
     - gentoo
 
 - name: "Configure ssh keys"
@@ -198,7 +220,21 @@
     state: latest
   tags:
     - update
+    - rust
     - cargo
+    - gentoo
+
+- name: "Update pipx packages"
+  community.general.pipx:
+    name: "{{ item.name }}"
+    install_deps: "{{ item.install_deps }}"
+    state: latest
+  with_items: "{{ pipx_packages }}"
+  tags:
+    - update
+    - pipx
+    - pip
+    - python
     - gentoo
 
 - name: "Update system"

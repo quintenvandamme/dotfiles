@@ -1,43 +1,35 @@
 # ansible/roles/appimage/tasks/main.yml
 ---
-
-- name: "Ensure the necessary packages are installed"
+- name: Ensure the necessary packages are installed
   community.general.appimage:
     name: "{{ item.name }}"
     url: "{{ item.url }}"
     state: latest
     asset_name: "{{ item.asset_name }}"
     install_dir: "{{ appimage_dir }}"
-  with_items: "{{ appimage_packages }}"
+  loop: "{{ appimage_packages }}"
+  loop_control:
+    label: "{{ item.name }}"
   tags:
     - appimage
     - update
 
-- name: Ensure AppImages belong to the desktop user
-  become: true
-  ansible.builtin.file:
-    path: "{{ appimage_dir }}"
-    owner: "{{ gentoo_user }}"
-    group: "{{ gentoo_user }}"
-    recurse: true
+- name: Integrate each AppImage desktop file and icon
+  ansible.builtin.include_tasks: integrate.yml
+  loop: "{{ appimage_packages }}"
+  loop_control:
+    loop_var: appimage
+    label: "{{ appimage.name }}"
   tags:
     - appimage
-    - update
+    - appimage-integrate
 
-- name: "Integrate all AppImages"
-  become: true
-  become_user: "{{ gentoo_user }}"
+- name: Refresh desktop MIME database
   ansible.builtin.command:
-    argv:
-      - flatpak
-      - run
-      - it.mijorus.gearlever
-      - --integrate
-      - "{{ appimage_dir }}/{{ item.name }}"
-    stdin: "y"
-  with_items: "{{ appimage_packages }}"
-  register: gearlever_integrate
-  changed_when: gearlever_integrate.rc == 0
+    cmd: update-desktop-database {{ appimage_applications_dir }}
+  changed_when: false
+  failed_when: false
   tags:
     - appimage
+    - appimage-integrate
     - update

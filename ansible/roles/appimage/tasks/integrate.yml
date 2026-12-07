@@ -1,0 +1,108 @@
+# ansible/roles/appimage/tasks/integrate.yml
+---
+
+- name: Set per-AppImage paths
+  ansible.builtin.set_fact:
+    appimage_extract_dir: "{{ appimage_rootfs_dir }}/{{ appimage.name }}"
+    appimage_extracted_root: "{{ appimage_rootfs_dir }}/{{ appimage.name }}/squashfs-root"
+    appimage_name_without_extension: "{{ appimage.name | regex_replace('(?i)\\.appimage$', '') }}"
+  tags:
+    - appimage
+    - appimage-integrate
+
+- name: Check whether the desktop file already exists
+  ansible.builtin.stat:
+    path: "{{ appimage_applications_dir }}/{{ appimage_name_without_extension }}.desktop"
+  register: appimage_desktop_stat
+  tags:
+    - appimage
+    - appimage-integrate
+
+- name: "Integrate AppImage"
+  tags:
+    - appimage
+    - appimage-integrate
+  when: not appimage_desktop_stat.stat.exists
+  block:
+    - name: Create extraction directory
+      ansible.builtin.file:
+        path: "{{ appimage_extract_dir }}"
+        state: directory
+        mode: "0755"
+        recurse: true
+
+    - name: Extract AppImage contents
+      ansible.builtin.command:
+        cmd: "{{ appimage_dir }}{{ appimage.name }} --appimage-extract"
+        chdir: "{{ appimage_extract_dir }}"
+      args:
+        creates: "{{ appimage_extracted_root }}"
+
+    - name: Find embedded desktop file
+      ansible.builtin.find:
+        paths: "{{ appimage_extracted_root }}"
+        patterns: "*.desktop"
+        recurse: true
+        file_type: file
+      register: appimage_desktop_files
+
+    - name: Stop if no embedded desktop file was found
+      ansible.builtin.fail:
+        msg: "No .desktop file was found in {{ appimage.name }}.AppImage."
+      when: appimage_desktop_files.matched | int == 0
+
+    - name: Find packaged icons
+      ansible.builtin.find:
+        paths: "{{ appimage_extracted_root }}"
+        patterns:
+          - "*.png"
+          - "*.svg"
+          - "*.xpm"
+        recurse: true
+        file_type: file
+      register: appimage_icon_files
+
+    - name: Copy packaged icon
+      ansible.builtin.copy:
+        src: "{{ (appimage_icon_files.files | sort(attribute='path') | first).path }}"
+        dest: >-
+          {{ appimage_icons_dir }}/{{ appimage_name_without_extension }}{{
+            (appimage_icon_files.files | sort(attribute='path') | first).path | splitext | last
+          }}
+        remote_src: true
+        mode: "0644"
+      when: appimage_icon_files.matched | int > 0
+
+    - name: Copy embedded desktop file
+      ansible.builtin.copy:
+        src: "{{ (appimage_desktop_files.files | sort(attribute='path') | first).path }}"
+        dest: "{{ appimage_applications_dir }}/{{ appimage_name_without_extension }}.desktop"
+        remote_src: true
+        mode: "0755"
+
+    - name: Set executable path in desktop file
+      ansible.builtin.replace:
+        path: "{{ appimage_applications_dir }}/{{ appimage_name_without_extension }}.desktop"
+        regexp: '^(Exec=)\S+'
+        replace: '\g<1>{{ appimage_dir }}{{ appimage.name }}'
+
+    - name: Remove TryExec from desktop file
+      ansible.builtin.lineinfile:
+        path: "{{ appimage_applications_dir }}/{{ appimage_name_without_extension }}.desktop"
+        regexp: '^TryExec='
+        state: absent
+
+    - name: Set icon path in desktop file
+      ansible.builtin.lineinfile:
+        path: "{{ appimage_applications_dir }}/{{ appimage_name_without_extension }}.desktop"
+        regexp: '^Icon='
+        line: >-
+          Icon={{ appimage_icons_dir }}/{{ appimage_name_without_extension }}{{
+            (appimage_icon_files.files | sort(attribute='path') | first).path | splitext | last
+          }}
+      when: appimage_icon_files.matched | int > 0
+
+    - name: Remove extracted AppImage contents
+      ansible.builtin.file:
+        path: "{{ appimage_extract_dir }}"
+        state: absent

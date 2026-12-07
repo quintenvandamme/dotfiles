@@ -1,0 +1,6 @@
+appimage_user: quinten
+
+appimage_rootfs_dir: /mnt/appimage-rootfs
+appimage_dir: "/home/{{ appimage_user }}/.local/bin"
+appimage_icons_dir: "/home/{{ appimage_user }}/.local/share/icons"
+appimage_applications_dir: "/home/{{ appimage_user }}/.local/share/applications"

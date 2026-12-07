@@ -5,6 +5,26 @@ gentoo_user: "quinten"
 gentoo_root_user: "root"
 gentoo_default_shell: "/bin/fish"
 
+gentoo_cpu_type: alderlake
+
+gentoo_make_conf:
+  common_flags: "-O3 -pipe -march={{ gentoo_cpu_type }}"
+  cflags: "${COMMON_FLAGS}"
+  cxxflags: "${COMMON_FLAGS}"
+  fcflags: "${COMMON_FLAGS}"
+  fflags: "${COMMON_FLAGS}"
+  ldflags: "${COMMON_FLAGS} ${LD_FLAGS}"
+  rustflags: "${RUSTFLAGS} -C target-cpu={{ gentoo_cpu_type }}"
+  makeopts: "-j8"
+  use: "-telemetry -gnome -systemd bluetooth networkmanager kde wayland"
+  cpu_flags_x86: "aes avx avx2 avx_vnni bmi1 bmi2 f16c fma3 mmx mmxext pclmul popcnt rdrand sha sse sse2 sse3 sse4_1 sse4_2 ssse3 vpclmulqdq"
+  video_cards: "intel"
+  accept_keywords: "~amd64"
+  accept_license: "*"
+  lc_messages: "C.UTF-8"
+  grub_platform: "efi-64"
+
+
 gentoo_eselect_remotes:
     - name: "gentoo"
       type: "git"
@@ -48,6 +68,11 @@ gentoo_packages:
     - "sys-power/power-profiles-daemon"
     - "app-admin/stow"
     - "app-admin/sudo"
+    - "dev-python/pipx"
+
+pipx_packages:
+  - name: "ansible"
+    install_deps: true
 
 cargo_packages:
     - "r-matrix"
@@ -66,7 +91,6 @@ flatpak_remotes:
 
 flatpak_flathub_packages:
     - "com.protonvpn.www"
-    - "it.mijorus.gearlever"
     - "md.obsidian.Obsidian"
     - "org.libreoffice.LibreOffice"
 
@@ -82,7 +106,11 @@ flatpak_custom_package_files:
   - name: "com.hypixel.HytaleLauncher"
     url: "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-latest.flatpak"
 
+appimage_rootfs_dir: /mnt/appimage-rootfs
 appimage_dir: "/home/{{ gentoo_user }}/.local/bin/"
+appimage_icons_dir: "/home/{{ gentoo_user }}/.local/share/icons"
+appimage_applications_dir: "/home/{{ gentoo_user }}/.local/share/applications"
+
 appimage_packages:
   - name: "vscodium.appimage"
     url: https://github.com/VSCodium/vscodium/releases
@@ -92,6 +120,9 @@ appimage_packages:
     asset_name: "*x86_64.AppImage"
   - name: "pdfcraft.appimage"
     url: https://github.com/storytold/pdfcraft/releases
+    asset_name: "*x86_64.AppImage"
+  - name: "figcraft.appimage"
+    url: https://github.com/storytold/figcraft/releases
     asset_name: "*x86_64.AppImage"
 
 git_dir: "/home/{{ gentoo_user }}/git"
