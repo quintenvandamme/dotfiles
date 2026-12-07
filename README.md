@@ -6,6 +6,11 @@ My personal dotfiles, managed with [Ansible](https://www.ansible.com/).
 - [pre-requisites](#pre-requisites)
 - [Installation](#installation)
 
+## Showcase
+
+![Desktop-1](images/desktop-1.png)
+![Desktop-2](images/desktop-2.png)
+
 ## pre-requisites
 
 To install the dotfiles, you will need to have [Ansible](https://www.ansible.com/) installed on your system. The easiest way to do this is to use a virtual environment.
