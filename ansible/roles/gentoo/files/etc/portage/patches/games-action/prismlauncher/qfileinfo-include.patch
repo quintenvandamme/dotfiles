@@ -1,0 +1,5 @@
+diff --git a/launcher/FastFileIconProvider.cpp b/launcher/FastFileIconProvider.cpp
+--- a/launcher/FastFileIconProvider.cpp
++++ b/launcher/FastFileIconProvider.cpp
+@@ -0,0 +1 @@
++#include <QFileInfo>

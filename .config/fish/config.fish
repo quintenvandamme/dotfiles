@@ -11,6 +11,11 @@ set VISUAL "nano"
 # Ansible
 set HOSTNAME $hostname
 
+# fzf
+set -Ux FZF_DEFAULT_OPTS '--border=rounded'
+set -Ux FZF_DEFAULT_COMMAND 'fd --type f'
+set fzf_preview_dir_cmd eza --all --color=always
+
 # Dotfiles
 set DOTFILES_DIR "/home/quinten/git/dotfiles"
 set DOTFILE_ANSIBLE_DIR "$DOTFILES_DIR/ansible"
@@ -31,12 +36,11 @@ alias la="eza -lah --level=2 --git --icons"
 alias lt="eza -laTh --level=2 --git --icons"
 alias tmux-source="tmux source-file ~/.config/tmux/tmux.conf"
 alias tmux="tmux new-session -s tmux-session"
-alias firefox="firefox-bin"
-alias brave="flatpak run com.brave.Browser"
 alias codium="/home/quinten/.local/bin/vscodium.appimage"
 alias matrix="r-matrix -r"
 alias sudo="sudo -p ' Wachtwoord: '"
-alias cat="highlight"
+alias z="zoxide"
+alias cat="bat"
 
 if status is-interactive
 # Commands to run in interactive sessions can go here
@@ -55,4 +59,6 @@ function fish_user_key_bindings
     bind backspace backspace_with_bell
 end
 
+fzf --fish | source
+zoxide init fish | source
 starship init fish | source

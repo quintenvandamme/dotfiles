@@ -33,7 +33,6 @@ alias brave="flatpak run com.brave.Browser"
 alias codium="/home/quinten/AppImages/vscodium.appimage"
 alias matrix="r-matrix -r"
 alias sudo="sudo -p ' Wachtwoord: '"
-alias cat="highlight"
 
 if status is-interactive
 # Commands to run in interactive sessions can go here

@@ -50,6 +50,18 @@
     - portage
     - gentoo
 
+- name: "Copy portage patches"
+  ansible.builtin.copy:
+    src: "etc/portage/patches/"
+    dest: "/etc/portage/patches/"
+    owner: "{{ gentoo_root_user }}"
+    group: "{{ gentoo_root_user }}"
+    mode: '0755'
+  become: true
+  tags:
+    - portage
+    - gentoo
+
 - name: "Ensure the necessary packages are installed"
   community.general.portage:
     package: "{{ gentoo_packages }}"
@@ -118,14 +130,73 @@
         name: "{{ gentoo_user }}"
         shell: "{{ gentoo_default_shell }}"
       become: true
-      tags: gentoo
+      tags:
+        - shell
+        - fish
+        - gentoo
 
     - name: "Set the default shell to {{ gentoo_default_shell }} for user {{ gentoo_root_user }}"
       ansible.builtin.user:
         name: "{{ gentoo_root_user }}"
         shell: "{{ gentoo_default_shell }}"
       become: true
-      tags: gentoo
+      tags:
+        - shell
+        - fish
+        - gentoo
+
+    - name: Check whether Fisher is installed
+      become: true
+      become_user: "{{ gentoo_user }}"
+      ansible.builtin.shell: type -q fisher
+      args:
+        executable: "{{ gentoo_default_shell }}"
+      register: fisher_check
+      changed_when: false
+      failed_when: false
+      tags:
+        - shell
+        - fish
+        - gentoo
+
+    - name: Install Fisher if missing
+      become: true
+      become_user: "{{ gentoo_user }}"
+      ansible.builtin.shell: >
+        curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish
+        | source && fisher install jorgebucaran/fisher "{{ fisher_plugins | join(' ') }}"
+      args:
+        executable: "{{ gentoo_default_shell }}"
+      when: fisher_check.rc != 0
+      tags:
+        - shell
+        - fish
+        - gentoo
+
+    - name: Ensure Fisher plugins are installed
+      become: true
+      become_user: "{{ gentoo_user }}"
+      ansible.builtin.shell: >
+        fisher install {{ fisher_plugins | map('quote') | join(' ') }}
+      args:
+        executable: "{{ gentoo_default_shell }}"
+      when: fisher_plugins | length > 0
+      tags: 
+        - shell
+        - fish
+        - gentoo
+
+    - name: Update Fisher plugins
+      become: true
+      become_user: "{{ gentoo_user }}"
+      ansible.builtin.shell: fisher update
+      args:
+        executable: "{{ gentoo_default_shell }}"
+      tags:
+        - shell
+        - fish
+        - gentoo
+        - update
 
 - name: "Clone git repo's"
   ansible.builtin.include_role:

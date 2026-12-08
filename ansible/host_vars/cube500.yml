@@ -35,6 +35,9 @@ arch_packages:
   - "librewolf"
   - "flatpak"
   - "eza"
+  - "ripgrep"
+  - "fd"
+  - "bat"
   - "discord"
   - "nextcloud-client"
   - "konsole"
@@ -44,6 +47,8 @@ arch_packages:
   - "ark"
   - "fish"
   - "starship"
+  - "zoxide"
+  - "fzf"
   - "highlight"
   - "discover"
   - "stow"
@@ -51,6 +56,7 @@ arch_packages:
   - "steam"
   - "python-pipx"
   - "rust"
+  - "prismlauncher"
 
 arch_aur_packages:
   - "heroic-games-launcher-bin"
@@ -110,3 +116,6 @@ git_repos:
       branch: "main"
       key: "{{ git_ssh_key_path }}"
       url: "ssh://git@codeberg.org/quintenvandamme/dotfiles.git"
+
+fisher_plugins:
+  - "PatrickF1/fzf.fish"

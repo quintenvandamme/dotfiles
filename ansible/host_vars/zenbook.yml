@@ -38,6 +38,7 @@ gentoo_eselect_remotes:
       type: "git"
       uri: "https://github.com/obentoo/bentoo.git"
       openpgp: "no"
+      priority: 99
     - name: "librewolf"
       type: "git"
       uri: "https://codeberg.org/librewolf/gentoo.git"
@@ -50,6 +51,9 @@ gentoo_packages:
     - "www-client/librewolf-bin"
     - "sys-apps/flatpak"
     - "sys-apps/eza"
+    - "sys-apps/ripgrep"
+    - "sys-apps/fd"
+    - "sys-apps/bat"
     - "sys-process/btop"
     - "net-im/discord"
     - "net-misc/nextcloud-client"
@@ -60,6 +64,8 @@ gentoo_packages:
     - "kde-apps/ark"
     - "app-shells/fish"
     - "app-shells/starship"
+    - "app-shells/zoxide"
+    - "app-shells/fzf"
     - "app-text/highlight"
     - "kde-plasma/discover"
     - "app-eselect/eselect-repository"
@@ -75,6 +81,8 @@ gentoo_packages:
     - "app-admin/stow"
     - "app-admin/sudo"
     - "dev-python/pipx"
+    - "dev-lang/rust-bin"
+    - "games-action/prismlauncher"
 
 pipx_packages:
   - name: "ansible"
@@ -145,3 +153,6 @@ git_repos:
       branch: "main"
       key: "{{ git_ssh_key_path }}"
       url: "git@github.com:matinlotfali/KDE-Rounded-Corners.git"
+
+fisher_plugins:
+  - "PatrickF1/fzf.fish"
