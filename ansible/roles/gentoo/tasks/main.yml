@@ -4,6 +4,7 @@
 - name: "Configure eselect repos"
   tags:
     - gentoo
+    - eselect
   block:
     - name: "Create repos.conf directory"
       ansible.builtin.file:
@@ -13,7 +14,9 @@
         state: directory
         mode: "755"
         recurse: true
-      tags: gentoo
+      tags:
+        - gentoo
+        - eselect
 
     - name: "Copy eselect-repo.conf"
       ansible.builtin.template:
@@ -22,7 +25,9 @@
         owner: "{{ gentoo_root_user }}"
         group: "{{ gentoo_root_user }}"
         mode: '0644'
-      tags: gentoo
+      tags:
+        - gentoo
+        - eselect
 
 - name: "Configure make.conf"
   ansible.builtin.template:

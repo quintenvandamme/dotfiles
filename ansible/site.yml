@@ -8,3 +8,12 @@
     - gentoo
     - appimage
     - flatpak
+
+- name: "Configure cube500"
+  hosts: cube500
+  gather_facts: true
+  become: true
+  roles:
+    - arch
+    - appimage
+    - flatpak

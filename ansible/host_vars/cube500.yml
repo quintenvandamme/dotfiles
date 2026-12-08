@@ -23,3 +23,90 @@ gentoo_make_conf:
   accept_license: "*"
   lc_messages: "C.UTF-8"
   grub_platform: "efi-64"
+
+arch_user: "quinten"
+arch_root_user: "root"
+arch_default_shell: "/bin/fish"
+
+arch_packages:
+  - "git"
+  - "fastfetch"
+  - "firefox"
+  - "librewolf"
+  - "flatpak"
+  - "eza"
+  - "discord"
+  - "nextcloud-client"
+  - "konsole"
+  - "kate"
+  - "gwenview"
+  - "dolphin"
+  - "ark"
+  - "fish"
+  - "starship"
+  - "highlight"
+  - "discover"
+  - "stow"
+  - "sudo"
+  - "steam"
+  - "python-pipx"
+  - "rust"
+
+arch_aur_packages:
+  - "heroic-games-launcher-bin"
+
+pipx_packages:
+  - name: "ansible"
+    install_deps: true
+
+cargo_packages:
+    - "r-matrix"
+    - "tree-sitter-cli"
+
+appimage_rootfs_dir: /mnt/appimage-rootfs
+appimage_dir: "/home/{{ arch_user }}/.local/bin/"
+appimage_icons_dir: "/home/{{ arch_user }}/.local/share/icons"
+appimage_applications_dir: "/home/{{ arch_user }}/.local/share/applications"
+
+appimage_packages:
+  - name: "vscodium.appimage"
+    url: https://github.com/VSCodium/vscodium/releases
+    asset_name: "*x86_64.AppImage"
+
+flatpak_remotes:
+    - name: "flathub"
+      url: "https://dl.flathub.org/repo/flathub.flatpakrepo"
+      method: "system"
+    - name: "flathub"
+      url: "https://dl.flathub.org/repo/flathub.flatpakrepo"
+      method: "user"
+    - name: "ladybird"
+      url: "https://flatpak.ladybird.org/ladybird.flatpakrepo"
+      method: "user"
+    - name: "sonora"
+      url: "https://sonorahq.github.io/sonora/sonora.flatpakrepo"
+      method: "user"
+
+flatpak_flathub_packages:
+    - "org.libreoffice.LibreOffice"
+
+flatpak_custom_packages:
+    - name: "org.ladybird.Ladybird"
+      remote: "ladybird"
+      method: "user"
+    - name: "io.github.nolight132.sonora"
+      remote: "sonora"
+      method: "user"
+
+flatpak_custom_package_files:
+  - name: "com.hypixel.HytaleLauncher"
+    url: "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-latest.flatpak"
+
+
+git_dir: "/home/{{ arch_user }}/git"
+git_ssh_key_path: "/home/{{ arch_user }}/.ssh/quinten"
+git_repos:
+    - name: "dotfiles"
+      branch: "main"
+      key: "{{ git_ssh_key_path }}"
+      url: "ssh://git@codeberg.org/quintenvandamme/dotfiles.git"

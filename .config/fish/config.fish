@@ -8,18 +8,21 @@ set TERM "xterm-256color"                         # Sets the terminal type
 set EDITOR "nano"
 set VISUAL "nano"
 
+# Ansible
+set HOSTNAME $hostname
+
 # Dotfiles
 set DOTFILES_DIR "/home/quinten/git/dotfiles"
 set DOTFILE_ANSIBLE_DIR "$DOTFILES_DIR/ansible"
 
 # aliases
-alias sync="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags portage-sync --limit zenbook"
-alias update="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags update --skip-tags flatpak,appimage,cargo --limit zenbook"
-alias full_update="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags update --limit zenbook"
-alias flatpak_update="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags flatpak --limit zenbook"
-alias appimage_update="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags appimage --limit zenbook"
-alias extra_update="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags update --skip-tags portage --limit zenbook"
-alias stow_dotfiles="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags stow --limit zenbook"
+alias an_sync="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags portage-sync --limit $HOSTNAME"
+alias an_update="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags update --skip-tags flatpak,appimage,cargo --limit $HOSTNAME"
+alias an_full_update="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags update --limit $HOSTNAME"
+alias an_flatpak_update="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags flatpak --limit $HOSTNAME"
+alias an_appimage_update="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags appimage --limit $HOSTNAME"
+alias an_extra_update="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags update --skip-tags portage --limit $HOSTNAME"
+alias an_stow_dotfiles="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags stow --limit $HOSTNAME"
 alias arch_update="sudo pacman -Syu --noconfirm; flatpak update -y;yay --save --answerclean All --answerdiff All;appimage-update"
 alias dosbox-x="flatpak run com.dosbox_x.DOSBox-X".
 alias scrcpy="scrcpy --video-codec=h265 -m1920 --max-fps=120 -K"
@@ -30,7 +33,7 @@ alias tmux-source="tmux source-file ~/.config/tmux/tmux.conf"
 alias tmux="tmux new-session -s tmux-session"
 alias firefox="firefox-bin"
 alias brave="flatpak run com.brave.Browser"
-alias codium="/home/quinten/AppImages/vscodium.appimage"
+alias codium="/home/quinten/.local/bin/vscodium.appimage"
 alias matrix="r-matrix -r"
 alias sudo="sudo -p ' Wachtwoord: '"
 alias cat="highlight"
