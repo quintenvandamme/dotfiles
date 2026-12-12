@@ -7,50 +7,139 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "auto_update": false,
+  "format_on_save": "on",
+  "prettier": {
+    "allowed": true,
+  },
+  "edit_predictions": {
+    "provider": "copilot",
+    "allow_data_collection": "no",
+  },
+  "proxy": "",
+  "git": {
+    "auto_fetch": {
+      "enabled": false,
+    },
+  },
+  "preview_tabs": {
+    "enable_preview_from_file_finder": false,
+  },
+  "status_bar": {
+    "active_encoding_button": "non_utf8",
+  },
+  "cursor_animation": {
+    "enabled": false,
+  },
+  "terminal": {
+    "show_count_badge": true,
+    "bell": "off",
+    "toolbar": {
+      "breadcrumbs": false,
+    },
+    "font_size": 14.0,
+    "font_family": "GeistMono Nerd Font",
+  },
+  "unnecessary_code_fade": 0.3,
+  "languages": {
+    "LaTeX": {
+      "prettier": {
+        "allowed": true,
+      },
+      "indent_guides": {
+        "coloring": "fixed",
+      },
+      "format_on_save": "on",
+    },
+    "Ansible": {
+      "prettier": {
+        "allowed": true,
+      },
+      "colorize_brackets": true,
+      "format_on_save": "on",
+    },
+  },
+  "window_title_format": "${projectName}${separator}${fileName}",
+  "window_decorations": "client",
+  "bottom_dock_layout": "contained",
+  "tab_bar": {
+    "show": true,
+  },
+  "tabs": {
+    "file_icons": true,
+    "git_status": true,
+  },
+  "title_bar": {
+    "show_sign_in": true,
+    "show_worktree_name": true,
+    "show_project_items": true,
+    "show_onboarding_banner": true,
+    "show_user_picture": true,
+    "open_menus_on_hover": false,
+    "button_layout": "platform_default",
+    "show_user_menu": true,
+    "show": "always",
+    "show_branch_name": true,
+    "show_menus": false,
+    "show_branch_status_icon": true,
+  },
+  "cursor_shape": "bar",
+  "markdown_preview": {
+    "font_family": "Geist",
+  },
+  "ui_font_family": "Geist",
+  "buffer_font_family": "Geist Mono",
   "session": {
-    "trust_all_worktrees": true
+    "trust_all_worktrees": true,
   },
   "cli_default_open_behavior": "existing_window",
   "agent": {
-	    "default_profile": "write",
-	    "default_model": {
-	      "provider": "copilot_chat",
-	      "model": "claude-sonnet-4.6",
-	      "enable_thinking": true,
-	      "effort": "medium"
-	    },
-	    "favorite_models": [],
-	    "model_parameters": []
-	    },
+    "default_profile": "write",
+    "default_model": {
+      "provider": "copilot_chat",
+      "model": "claude-sonnet-4.6",
+      "enable_thinking": true,
+      "effort": "medium",
+    },
+    "favorite_models": [],
+    "model_parameters": [],
+  },
   "git_panel": {
-    "dock": "left"
+    "dock": "left",
   },
   "outline_panel": {
-    "dock": "right"
+    "dock": "right",
   },
   "project_panel": {
-    "dock": "left"
+    "bold_folder_labels": false,
+    "hide_root": false,
+    "sticky_scroll": true,
+    "git_status_indicator": true,
+    "diagnostic_badges": false,
+    "folder_indicator": "icon",
+    "button": true,
+    "dock": "left",
   },
   "icon_theme": {
     "mode": "system",
-    "light": "Datapack Icons",
-    "dark": "Datapack Icons"
+    "light": "VSCode Icons for Zed (Light Angular)",
+    "dark": "Datapack Icons",
   },
   "agent_servers": {
     "github-copilot-cli": {
-      "type": "registry"
-    }
+      "type": "registry",
+    },
   },
   "telemetry": {
     "diagnostics": false,
     "metrics": false,
-    "anthropic_retention": false
+    "anthropic_retention": false,
   },
   "ui_font_size": 16,
   "buffer_font_size": 15,
   "theme": {
     "mode": "system",
-    "light": "One Light",
-    "dark": "One Dark"
+    "light": "GitHub Light",
+    "dark": "One Dark",
   },
 }

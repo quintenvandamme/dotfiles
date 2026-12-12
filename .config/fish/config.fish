@@ -1,6 +1,7 @@
 # path
 set PATH /home/quinten/.cargo/bin $PATH
 set PATH /home/quinten/.local/bin $PATH
+set PATH /home/quinten/.bun/bin $PATH
 
 # Exports
 set fish_greeting                                 # Supresses fish's intro message
@@ -20,6 +21,9 @@ set fzf_preview_dir_cmd eza --all --color=always
 set DOTFILES_DIR "/home/quinten/git/dotfiles"
 set DOTFILE_ANSIBLE_DIR "$DOTFILES_DIR/ansible"
 
+# Colors
+set fish_color_autosuggestion '#4c4cfa'
+
 # aliases
 alias an_sync="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags portage-sync --limit $HOSTNAME"
 alias an_update="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --vault-password-file $DOTFILE_ANSIBLE_DIR/.vault_pass -i $DOTFILE_ANSIBLE_DIR/inventory.yml $DOTFILE_ANSIBLE_DIR/site.yml --ask-become-pass --tags update --skip-tags flatpak,appimage,cargo --limit $HOSTNAME"
@@ -31,16 +35,24 @@ alias an_stow_dotfiles="ansible-playbook -e @$DOTFILE_ANSIBLE_DIR/vault.yml --va
 alias arch_update="sudo pacman -Syu --noconfirm; flatpak update -y;yay --save --answerclean All --answerdiff All;appimage-update"
 alias dosbox-x="flatpak run com.dosbox_x.DOSBox-X".
 alias scrcpy="scrcpy --video-codec=h265 -m1920 --max-fps=120 -K"
-alias ls="eza -lh --level=2 --git --icons"
-alias la="eza -lah --level=2 --git --icons"
-alias lt="eza -laTh --level=2 --git --icons"
+alias ls="eza -lh --level=2 --git --header --icons"
+alias la="eza -lah --level=2 --git --header --icons"
+alias lt="eza -laTh --level=2 --git --header --icons"
 alias tmux-source="tmux source-file ~/.config/tmux/tmux.conf"
-alias tmux="tmux new-session -s tmux-session"
+alias tmux="zellij"
 alias codium="/home/quinten/.local/bin/vscodium.appimage"
 alias matrix="r-matrix -r"
 alias sudo="sudo -p ' Wachtwoord: '"
-alias z="zoxide"
-alias cat="bat"
+alias grep="rg"
+alias find="fd"
+alias cd="z"
+alias cat="bat --paging=never"
+alias du="dust"
+alias tail="tspin"
+alias rm="rm -rf --preserve-root"
+alias cp="cp -r"
+alias mkdir="mkdir -p"
+alias zed="zedit-bin"
 
 if status is-interactive
 # Commands to run in interactive sessions can go here

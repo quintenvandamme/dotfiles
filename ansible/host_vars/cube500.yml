@@ -1,6 +1,5 @@
 # ansible/host_vars/cube500.yml -- Variables for host cube500
 ---
-
 gentoo_user: "quinten"
 gentoo_root_user: "root"
 gentoo_default_shell: "/bin/fish"
@@ -31,26 +30,29 @@ arch_default_shell: "/bin/fish"
 arch_packages:
   - "git"
   - "fastfetch"
-  - "firefox"
   - "librewolf"
   - "flatpak"
   - "eza"
   - "ripgrep"
   - "fd"
   - "bat"
-  - "discord"
+  - "bat-extras"
+  - "btop"
+  - "dust"
   - "nextcloud-client"
   - "konsole"
   - "kate"
   - "gwenview"
   - "dolphin"
   - "ark"
+  - "zellij"
   - "fish"
   - "starship"
   - "zoxide"
   - "fzf"
   - "highlight"
   - "discover"
+  - "zed-bin"
   - "stow"
   - "sudo"
   - "steam"
@@ -60,14 +62,24 @@ arch_packages:
 
 arch_aur_packages:
   - "heroic-games-launcher-bin"
+  - "zen-browser-bin"
+  - "zed-bin"
 
 pipx_packages:
   - name: "ansible"
     install_deps: true
 
 cargo_packages:
-    - "r-matrix"
-    - "tree-sitter-cli"
+  - "r-matrix"
+  - "tree-sitter-cli"
+  - "tailspin"
+  - "sd"
+
+fisher_plugins:
+  - "PatrickF1/fzf.fish"
+
+bun_global_packages:
+  - "prettier@latest"
 
 appimage_rootfs_dir: /mnt/appimage-rootfs
 appimage_dir: "/home/{{ arch_user }}/.local/bin/"
@@ -80,42 +92,38 @@ appimage_packages:
     asset_name: "*x86_64.AppImage"
 
 flatpak_remotes:
-    - name: "flathub"
-      url: "https://dl.flathub.org/repo/flathub.flatpakrepo"
-      method: "system"
-    - name: "flathub"
-      url: "https://dl.flathub.org/repo/flathub.flatpakrepo"
-      method: "user"
-    - name: "ladybird"
-      url: "https://flatpak.ladybird.org/ladybird.flatpakrepo"
-      method: "user"
-    - name: "sonora"
-      url: "https://sonorahq.github.io/sonora/sonora.flatpakrepo"
-      method: "user"
+  - name: "flathub"
+    url: "https://dl.flathub.org/repo/flathub.flatpakrepo"
+    method: "system"
+  - name: "flathub"
+    url: "https://dl.flathub.org/repo/flathub.flatpakrepo"
+    method: "user"
+  - name: "ladybird"
+    url: "https://flatpak.ladybird.org/ladybird.flatpakrepo"
+    method: "user"
+  - name: "sonora"
+    url: "https://sonorahq.github.io/sonora/sonora.flatpakrepo"
+    method: "user"
 
 flatpak_flathub_packages:
-    - "org.libreoffice.LibreOffice"
+  - "org.libreoffice.LibreOffice"
 
 flatpak_custom_packages:
-    - name: "org.ladybird.Ladybird"
-      remote: "ladybird"
-      method: "user"
-    - name: "io.github.nolight132.sonora"
-      remote: "sonora"
-      method: "user"
+  - name: "org.ladybird.Ladybird"
+    remote: "ladybird"
+    method: "user"
+  - name: "io.github.nolight132.sonora"
+    remote: "sonora"
+    method: "user"
 
 flatpak_custom_package_files:
   - name: "com.hypixel.HytaleLauncher"
     url: "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-latest.flatpak"
 
-
 git_dir: "/home/{{ arch_user }}/git"
 git_ssh_key_path: "/home/{{ arch_user }}/.ssh/quinten"
 git_repos:
-    - name: "dotfiles"
-      branch: "main"
-      key: "{{ git_ssh_key_path }}"
-      url: "ssh://git@codeberg.org/quintenvandamme/dotfiles.git"
-
-fisher_plugins:
-  - "PatrickF1/fzf.fish"
+  - name: "dotfiles"
+    branch: "main"
+    key: "{{ git_ssh_key_path }}"
+    url: "git@github.com:quintenvandamme/dotfiles.git"

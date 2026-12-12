@@ -3,6 +3,7 @@
 My personal dotfiles, managed with [Ansible](https://www.ansible.com/).
 
 ## Table of Contents
+
 - [pre-requisites](#pre-requisites)
 - [Installation](#installation)
 

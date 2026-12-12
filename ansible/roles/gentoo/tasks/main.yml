@@ -1,6 +1,5 @@
 # ansible/roles/gentoo/tasks/main.yml
 ---
-
 - name: "Configure eselect repos"
   tags:
     - gentoo
@@ -24,7 +23,7 @@
         dest: "/etc/portage/repos.conf/eselect-repo.conf"
         owner: "{{ gentoo_root_user }}"
         group: "{{ gentoo_root_user }}"
-        mode: '0644'
+        mode: "0644"
       tags:
         - gentoo
         - eselect
@@ -35,7 +34,7 @@
     dest: "/etc/portage/make.conf"
     owner: "{{ gentoo_root_user }}"
     group: "{{ gentoo_root_user }}"
-    mode: '0644'
+    mode: "0644"
   tags: gentoo
 
 - name: "Copy portage package.use files"
@@ -44,7 +43,7 @@
     dest: "/etc/portage/package.use/"
     owner: "{{ gentoo_root_user }}"
     group: "{{ gentoo_root_user }}"
-    mode: '0755'
+    mode: "0755"
   become: true
   tags:
     - portage
@@ -56,7 +55,7 @@
     dest: "/etc/portage/patches/"
     owner: "{{ gentoo_root_user }}"
     group: "{{ gentoo_root_user }}"
-    mode: '0755'
+    mode: "0755"
   become: true
   tags:
     - portage
@@ -110,7 +109,7 @@
         dest: "/home/{{ gentoo_user }}/.ssh/{{ item.name }}.pub"
         owner: "{{ gentoo_user }}"
         group: "{{ gentoo_user }}"
-        mode: '0644'
+        mode: "0644"
       loop: "{{ ssh_keys }}"
 
     - name: "Install private SSH keys"
@@ -119,7 +118,7 @@
         dest: "/home/{{ gentoo_user }}/.ssh/{{ item.name }}"
         owner: "{{ gentoo_user }}"
         group: "{{ gentoo_user }}"
-        mode: '0600'
+        mode: "0600"
       loop: "{{ ssh_keys }}"
 
 - name: "Configure shell"
@@ -181,7 +180,7 @@
       args:
         executable: "{{ gentoo_default_shell }}"
       when: fisher_plugins | length > 0
-      tags: 
+      tags:
         - shell
         - fish
         - gentoo
@@ -222,27 +221,27 @@
     - gentoo
     - stow
   block:
-      - name: "Ensure {{ gentoo_root_user }} config directory exists"
-        ansible.builtin.file:
-          path: /root/.config
-          state: directory
-          owner: "{{ gentoo_root_user }}"
-          group: "{{ gentoo_root_user }}"
-          mode: "0755"
-        tags:
-          - gentoo
-          - stow
+    - name: "Ensure {{ gentoo_root_user }} config directory exists"
+      ansible.builtin.file:
+        path: /root/.config
+        state: directory
+        owner: "{{ gentoo_root_user }}"
+        group: "{{ gentoo_root_user }}"
+        mode: "0755"
+      tags:
+        - gentoo
+        - stow
 
-      - name: "Install dotfiles for {{ gentoo_root_user }}"
-        tags:
-          - gentoo
-          - stow
-        ansible.builtin.command:
-          cmd: "stow --target=/root --verbose=1 root"
-          chdir: "{{ git_dir }}/dotfiles"
-        register: stow_result
-        become: true
-        changed_when: "'LINK:' in stow_result.stdout"
+    - name: "Install dotfiles for {{ gentoo_root_user }}"
+      tags:
+        - gentoo
+        - stow
+      ansible.builtin.command:
+        cmd: "stow --target=/root --verbose=1 ."
+        chdir: "{{ git_dir }}/dotfiles"
+      register: stow_result
+      become: true
+      changed_when: "'LINK:' in stow_result.stdout"
 
 - name: "Configure firefox/librewolf"
   tags:
@@ -283,12 +282,74 @@
         dest: "{{ item.path }}/chrome/"
         owner: "{{ gentoo_user }}"
         group: "{{ gentoo_user }}"
-        mode: '0755'
+        mode: "0755"
       loop: "{{ release_dirs.files }}"
       tags:
         - gentoo
         - firefox
         - librewolf
+
+- name: Install bun
+  tags:
+    - gentoo
+    - bun
+  block:
+    - name: Check whether Bun is installed
+      become: true
+      become_user: "{{ gentoo_user }}"
+      ansible.builtin.shell: type -q bun
+      args:
+        executable: "{{ gentoo_default_shell }}"
+      register: bun_check
+      changed_when: false
+      failed_when: false
+      tags:
+        - gentoo
+        - bun
+
+    - name: Install Bun if it is not installed
+      become: true
+      become_user: "{{ gentoo_user }}"
+      ansible.builtin.shell: curl -fsSL https://bun.com/install | bash
+      args:
+        executable: "{{ gentoo_default_shell }}"
+      when: bun_check.rc != 0
+      tags:
+        - gentoo
+        - bun
+
+    - name: Ensure Bun is up to date
+      become: true
+      become_user: "{{ gentoo_user }}"
+      ansible.builtin.shell: "/home/{{ gentoo_user }}/.bun/bin/bun upgrade"
+      args:
+        executable: "{{ gentoo_default_shell }}"
+      tags:
+        - gentoo
+        - bun
+        - update
+
+    - name: Install bun fish completions
+      become: true
+      become_user: "{{ gentoo_user }}"
+      ansible.builtin.shell: "/home/{{ gentoo_user }}/.bun/bin/bun completions"
+      args:
+        executable: "{{ gentoo_default_shell }}"
+      tags:
+        - gentoo
+        - bun
+        - fish
+
+- name: "Ensure global bun packages are installed"
+  become: true
+  become_user: "{{ gentoo_user }}"
+  ansible.builtin.shell: "/home/{{ gentoo_user }}/.bun/bin/bun install -g {{ bun_global_packages | join(' ') }}"
+  args:
+    executable: "{{ gentoo_default_shell }}"
+  tags:
+    - gentoo
+    - bun
+    - update
 
 - name: "Update cargo packages"
   community.general.cargo:
@@ -330,7 +391,7 @@
 
     - name: "Update world"
       community.general.portage:
-        package: '@world'
+        package: "@world"
         update: true
         deep: true
         verbose: true

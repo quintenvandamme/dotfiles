@@ -61,6 +61,52 @@
         mode: '0600'
       loop: "{{ ssh_keys }}"
 
+- name: "Clone git repo's"
+  ansible.builtin.include_role:
+    name: git
+  tags:
+    - arch
+    - git
+
+- name: "Install dotfiles for user {{ arch_user }}"
+  tags:
+    - arch
+    - stow
+  ansible.builtin.command:
+    cmd: "stow --target=/home/{{ arch_user }} --verbose=1 ."
+    chdir: "{{ git_dir }}/dotfiles"
+  register: stow_result
+  become: true
+  become_user: "{{ arch_user }}"
+  changed_when: "'LINK:' in stow_result.stdout"
+
+- name: "Configure dotfile for {{ arch_root_user }}"
+  tags:
+    - arch
+    - stow
+  block:
+      - name: "Ensure {{ arch_root_user }} config directory exists"
+        ansible.builtin.file:
+          path: /root/.config
+          state: directory
+          owner: "{{ arch_root_user }}"
+          group: "{{ arch_root_user }}"
+          mode: "0755"
+        tags:
+          - arch
+          - stow
+
+      - name: "Install dotfiles for {{ arch_root_user }}"
+        tags:
+          - arch
+          - stow
+        ansible.builtin.command:
+          cmd: "stow --target=/root --verbose=1 root"
+          chdir: "{{ git_dir }}/dotfiles"
+        register: stow_result
+        become: true
+        changed_when: "'LINK:' in stow_result.stdout"
+
 - name: "Configure shell"
   tags: arch
   block:
@@ -114,7 +160,7 @@
       args:
         executable: "{{ arch_default_shell }}"
       when: fisher_plugins | length > 0
-      tags: 
+      tags:
         - shell
         - fish
         - arch
@@ -130,53 +176,6 @@
         - fish
         - arch
         - update
-
-
-- name: "Clone git repo's"
-  ansible.builtin.include_role:
-    name: git
-  tags:
-    - arch
-    - git
-
-- name: "Install dotfiles for user {{ arch_user }}"
-  tags:
-    - arch
-    - stow
-  ansible.builtin.command:
-    cmd: "stow --target=/home/{{ arch_user }} --verbose=1 ."
-    chdir: "{{ git_dir }}/dotfiles"
-  register: stow_result
-  become: true
-  become_user: "{{ arch_user }}"
-  changed_when: "'LINK:' in stow_result.stdout"
-
-- name: "Configure dotfile for {{ arch_root_user }}"
-  tags:
-    - arch
-    - stow
-  block:
-      - name: "Ensure {{ arch_root_user }} config directory exists"
-        ansible.builtin.file:
-          path: /root/.config
-          state: directory
-          owner: "{{ arch_root_user }}"
-          group: "{{ arch_root_user }}"
-          mode: "0755"
-        tags:
-          - arch
-          - stow
-
-      - name: "Install dotfiles for {{ arch_root_user }}"
-        tags:
-          - arch
-          - stow
-        ansible.builtin.command:
-          cmd: "stow --target=/root --verbose=1 root"
-          chdir: "{{ git_dir }}/dotfiles"
-        register: stow_result
-        become: true
-        changed_when: "'LINK:' in stow_result.stdout"
 
 - name: "Configure firefox/librewolf"
   tags:
