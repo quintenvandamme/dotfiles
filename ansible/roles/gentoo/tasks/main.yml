@@ -61,6 +61,47 @@
     - portage
     - gentoo
 
+- name: "Copy keyboard backlight script"
+  ansible.builtin.copy:
+    src: "usr/local/sbin/kbd-backlight.sh"
+    dest: "/usr/local/sbin/kbd-backlight.sh"
+    owner: "{{ gentoo_root_user }}"
+    group: "{{ gentoo_root_user }}"
+    mode: "0755"
+  become: true
+  tags:
+    - dinit
+    - gentoo
+
+- name: "Copy dinit service files"
+  ansible.builtin.copy:
+    src: "etc/dinit.d/"
+    dest: "/etc/dinit.d/"
+    owner: "{{ gentoo_root_user }}"
+    group: "{{ gentoo_root_user }}"
+    mode: "0755"
+  become: true
+  tags:
+    - dinit
+    - gentoo
+
+- name: Enable dinit services
+  become: true
+  ansible.builtin.command:
+    argv:
+      - dinitctl
+      - enable
+      - "{{ item }}"
+  loop: "{{ gentoo_dinit_services }}"
+  register: dinit_enable
+  changed_when: dinit_enable.rc == 0
+  failed_when:
+    - dinit_enable.rc != 0
+    - "'service already enabled' not in dinit_enable.stderr"
+  tags:
+    - dinit
+    - gentoo
+
 - name: "Ensure the necessary packages are installed"
   community.general.portage:
     package: "{{ gentoo_packages }}"

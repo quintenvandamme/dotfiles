@@ -1,0 +1,2 @@
+type = scripted
+command = /usr/local/sbin/kbd-backlight.sh

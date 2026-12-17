@@ -1,6 +1,5 @@
 # ansible/roles/arch/tasks/main.yml
 ---
-
 - name: "Ensure the necessary packages are installed"
   community.general.pacman:
     name: "{{ arch_packages }}"
@@ -31,7 +30,9 @@
     - arch
 
 - name: "Configure ssh keys"
-  tags: arch
+  tags:
+    - arch
+    - ssh
   block:
     - name: "Create .ssh directory"
       ansible.builtin.file:
@@ -41,7 +42,9 @@
         state: directory
         mode: "700"
         recurse: true
-      tags: arch
+      tags:
+        - arch
+        - ssh
 
     - name: "Install public SSH keys"
       ansible.builtin.copy:
@@ -49,8 +52,11 @@
         dest: "/home/{{ arch_user }}/.ssh/{{ item.name }}.pub"
         owner: "{{ arch_user }}"
         group: "{{ arch_user }}"
-        mode: '0644'
+        mode: "0644"
       loop: "{{ ssh_keys }}"
+      tags:
+        - arch
+        - ssh
 
     - name: "Install private SSH keys"
       ansible.builtin.copy:
@@ -58,8 +64,11 @@
         dest: "/home/{{ arch_user }}/.ssh/{{ item.name }}"
         owner: "{{ arch_user }}"
         group: "{{ arch_user }}"
-        mode: '0600'
+        mode: "0600"
       loop: "{{ ssh_keys }}"
+      tags:
+        - arch
+        - ssh
 
 - name: "Clone git repo's"
   ansible.builtin.include_role:
@@ -85,44 +94,53 @@
     - arch
     - stow
   block:
-      - name: "Ensure {{ arch_root_user }} config directory exists"
-        ansible.builtin.file:
-          path: /root/.config
-          state: directory
-          owner: "{{ arch_root_user }}"
-          group: "{{ arch_root_user }}"
-          mode: "0755"
-        tags:
-          - arch
-          - stow
+    - name: "Ensure {{ arch_root_user }} config directory exists"
+      ansible.builtin.file:
+        path: /root/.config
+        state: directory
+        owner: "{{ arch_root_user }}"
+        group: "{{ arch_root_user }}"
+        mode: "0755"
+      tags:
+        - arch
+        - stow
 
-      - name: "Install dotfiles for {{ arch_root_user }}"
-        tags:
-          - arch
-          - stow
-        ansible.builtin.command:
-          cmd: "stow --target=/root --verbose=1 root"
-          chdir: "{{ git_dir }}/dotfiles"
-        register: stow_result
-        become: true
-        changed_when: "'LINK:' in stow_result.stdout"
+    - name: "Install dotfiles for {{ arch_root_user }}"
+      tags:
+        - arch
+        - stow
+      ansible.builtin.command:
+        cmd: "stow --target=/root --verbose=1 ."
+        chdir: "{{ git_dir }}/dotfiles"
+      register: stow_result
+      become: true
+      changed_when: "'LINK:' in stow_result.stdout"
 
 - name: "Configure shell"
-  tags: arch
+  tags:
+    - arch
+    - shell
+    - fish
   block:
     - name: "Set the default shell to {{ arch_default_shell }} for user {{ arch_user }}"
       ansible.builtin.user:
         name: "{{ arch_user }}"
         shell: "{{ arch_default_shell }}"
       become: true
-      tags: arch
+      tags:
+        - arch
+        - shell
+        - fish
 
     - name: "Set the default shell to {{ arch_default_shell }} for user {{ arch_root_user }}"
       ansible.builtin.user:
         name: "{{ arch_root_user }}"
         shell: "{{ arch_default_shell }}"
       become: true
-      tags: arch
+      tags:
+        - arch
+        - shell
+        - fish
 
     - name: Check whether Fisher is installed
       become: true
@@ -216,7 +234,7 @@
         dest: "{{ item.path }}/chrome/"
         owner: "{{ arch_user }}"
         group: "{{ arch_user }}"
-        mode: '0755'
+        mode: "0755"
       loop: "{{ release_dirs.files }}"
       tags:
         - arch

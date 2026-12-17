@@ -52,7 +52,11 @@ alias tail="tspin"
 alias rm="rm -rf --preserve-root"
 alias cp="cp -r"
 alias mkdir="mkdir -p"
+alias tree="eza -T -L 5"
 alias zed="zedit-bin"
+alias update_discord_phoenix="curl -fsSL https://assets.sunbird.tools/plugins/install-discord.sh | sh"
+alias staged-add="git add"
+alias staged-rm="git restore --staged"
 
 if status is-interactive
 # Commands to run in interactive sessions can go here

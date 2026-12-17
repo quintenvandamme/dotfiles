@@ -15,7 +15,7 @@ gentoo_make_conf:
   ldflags: "${COMMON_FLAGS} ${LD_FLAGS}"
   rustflags: "${RUSTFLAGS} -C target-cpu={{ gentoo_cpu_type }}"
   makeopts: "-j8"
-  use: "-telemetry -gnome -systemd bluetooth networkmanager kde wayland ruby_targets_ruby40"
+  use: "-telemetry -gnome -systemd bluetooth networkmanager kde wayland vulkan intel ruby_targets_ruby40"
   cpu_flags_x86: "aes avx avx2 avx_vnni bmi1 bmi2 f16c fma3 mmx mmxext pclmul popcnt rdrand sha sse sse2 sse3 sse4_1 sse4_2 ssse3 vpclmulqdq"
   video_cards: "intel"
   accept_keywords: "~amd64"
@@ -41,11 +41,15 @@ gentoo_eselect_remotes:
     type: "git"
     uri: "https://codeberg.org/librewolf/gentoo.git"
     openpgp: "no"
+  - name: "gentoo-zh"
+    type: "git"
+    uri: "https://github.com/gentoo-zh/overlay.git"
+    openpgp: "no"
 
 gentoo_packages:
   - "dev-vcs/git"
   - "app-misc/fastfetch"
-  - "www-client/zen-bin"
+  - "www-client/zen-browser-bin"
   - "www-client/librewolf-bin"
   - "sys-apps/flatpak"
   - "sys-apps/eza"
@@ -56,6 +60,7 @@ gentoo_packages:
   - "sys-process/btop"
   - "sys-block/dust"
   - "net-misc/nextcloud-client"
+  - "net-im/vesktop-bin"
   - "kde-apps/konsole"
   - "kde-apps/kate"
   - "kde-apps/gwenview"
@@ -66,9 +71,10 @@ gentoo_packages:
   - "app-shells/starship"
   - "app-shells/zoxide"
   - "app-shells/fzf"
-  - "app-text/highlight"
   - "kde-plasma/discover"
   - "app-eselect/eselect-repository"
+  - "app-eselect/eselect-python"
+  - "app-eselect/eselect-rust"
   - "app-editors/neovim"
   - "app-editors/vscode"
   - "app-editors/zed-bin"
@@ -86,6 +92,7 @@ gentoo_packages:
   - "app-text/texlive"
   - "app-text/jabref"
   - "dev-texlive/texlive-langeuropean"
+  - "media-video/mpv"
 
 pipx_packages:
   - name: "ansible"
@@ -155,6 +162,9 @@ appimage_packages:
   - name: "photocraft.appimage"
     url: https://github.com/storytold/photocraft/releases
     asset_name: "*x86_64.AppImage"
+  - name: "helium.appimage"
+    url: https://github.com/imputnet/helium-linux/releases
+    asset_name: "*x86_64.AppImage"
 
 git_dir: "/home/{{ gentoo_user }}/git"
 git_ssh_key_path: "/home/{{ gentoo_user }}/.ssh/quinten"
@@ -167,3 +177,6 @@ git_repos:
     branch: "main"
     key: "{{ git_ssh_key_path }}"
     url: "git@github.com:matinlotfali/KDE-Rounded-Corners.git"
+
+gentoo_dinit_services:
+  - "kbd-backlight"

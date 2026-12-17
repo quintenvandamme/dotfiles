@@ -7,6 +7,33 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "active_pane_modifiers": {
+    "inactive_opacity": 1.0,
+  },
+  "code_lens": "on",
+  "inlay_hints": {
+    "show_background": false,
+    "enabled": true,
+  },
+  "completion_menu_item_kind": "symbol",
+  "show_whitespaces": "trailing",
+  "vim": {
+    "toggle_relative_line_numbers": false,
+  },
+  "toolbar": {
+    "code_actions": true,
+    "breadcrumbs": true,
+  },
+  "minimap": {
+    "thumb_border": "left_open",
+    "show": "never",
+  },
+  "indent_guides": {
+    "background_coloring": "disabled",
+    "coloring": "indent_aware",
+  },
+  "colorize_brackets": true,
+  "lsp_document_colors": "background",
   "auto_update": false,
   "format_on_save": "on",
   "prettier": {
@@ -19,19 +46,22 @@
   "proxy": "",
   "git": {
     "auto_fetch": {
-      "enabled": false,
+      "enabled": true,
     },
   },
   "preview_tabs": {
     "enable_preview_from_file_finder": false,
   },
   "status_bar": {
+    "show_active_file": false,
     "active_encoding_button": "non_utf8",
   },
   "cursor_animation": {
     "enabled": false,
   },
   "terminal": {
+    "cursor_shape": "bar",
+    "minimum_contrast": 46.0,
     "show_count_badge": true,
     "bell": "off",
     "toolbar": {
@@ -47,6 +77,7 @@
         "allowed": true,
       },
       "indent_guides": {
+        "background_coloring": "disabled",
         "coloring": "fixed",
       },
       "format_on_save": "on",
@@ -66,6 +97,7 @@
     "show": true,
   },
   "tabs": {
+    "show_diagnostics": "all",
     "file_icons": true,
     "git_status": true,
   },
@@ -105,6 +137,9 @@
     "model_parameters": [],
   },
   "git_panel": {
+    "show_count_badge": false,
+    "file_icons": true,
+    "tree_view": false,
     "dock": "left",
   },
   "outline_panel": {
@@ -123,7 +158,7 @@
   "icon_theme": {
     "mode": "system",
     "light": "VSCode Icons for Zed (Light Angular)",
-    "dark": "Datapack Icons",
+    "dark": "Material Icon Theme",
   },
   "agent_servers": {
     "github-copilot-cli": {
@@ -140,6 +175,6 @@
   "theme": {
     "mode": "system",
     "light": "GitHub Light",
-    "dark": "One Dark",
+    "dark": "GitHub Dark",
   },
 }

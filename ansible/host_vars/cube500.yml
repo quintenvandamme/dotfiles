@@ -40,10 +40,6 @@ arch_packages:
   - "btop"
   - "dust"
   - "nextcloud-client"
-  - "konsole"
-  - "kate"
-  - "gwenview"
-  - "dolphin"
   - "ark"
   - "zellij"
   - "fish"
@@ -52,7 +48,6 @@ arch_packages:
   - "fzf"
   - "highlight"
   - "discover"
-  - "zed-bin"
   - "stow"
   - "sudo"
   - "steam"
@@ -89,6 +84,9 @@ appimage_applications_dir: "/home/{{ arch_user }}/.local/share/applications"
 appimage_packages:
   - name: "vscodium.appimage"
     url: https://github.com/VSCodium/vscodium/releases
+    asset_name: "*x86_64.AppImage"
+  - name: "nexus-launcher.appimage"
+    url: https://github.com/domsvoboda/nexus-launcher/releases
     asset_name: "*x86_64.AppImage"
 
 flatpak_remotes:

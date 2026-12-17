@@ -6,6 +6,9 @@ $os\
 $username\
 $hostname$directory\
 $git_branch\
+$vagrant\
+$python\
+$custom\
 $character\
 """
 
@@ -13,7 +16,7 @@ $character\
 show_always = true
 style_user = "fg:#ffffff bg:#4c4cfa"
 style_root = "fg:#ff0000 bg:#4c4cfa"
-format = "[ ](fg:#ffffff bg:#4c4cfa)[$user]($style)[@](fg:#aaaaff bg:#4c4cfa)"
+format = "[$user]($style)[@](fg:#aaaaff bg:#4c4cfa)"
 
 [hostname]
 ssh_only = false
@@ -32,3 +35,16 @@ format = "[](fg:#4c4cfa) [](#4c4cfa)[$branch](fg:#ffffff bg:#4c4cfa)[](
 [character]
 success_symbol = "[](fg:#4c4cfa)"
 error_symbol = "[](fg:#4c4cfa)"
+
+[vagrant]
+format = '[](fg:#4c4cfa) [](#4c4cfa)[⍱ $version](fg:#ffffff bg:#4c4cfa)'
+
+[python]
+# also add the virtualenv to the prompt if it is activated
+format = '[](fg:#4c4cfa) [](#4c4cfa)[ $version](fg:#ffffff bg:#4c4cfa)([@$virtualenv$pyenv_version](fg:#ffffff bg:#4c4cfa))'
+
+[custom]
+[custom.dotfiles]
+when = ''' test "$HOME/git/dotfiles" = "$PWD" '''
+format = '[](fg:#4c4cfa) [](#4c4cfa)[ dotfiles](fg:#ffffff bg:#4c4cfa)'
+require_repo = true
