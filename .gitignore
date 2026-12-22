@@ -2,3 +2,4 @@
 *.bak
 .venv
 .vault_pass
+.config/fish/fisher_records
