@@ -55,8 +55,16 @@ alias mkdir="mkdir -p"
 alias tree="eza -T -L 5"
 alias zed="zedit-bin"
 alias update_discord_phoenix="curl -fsSL https://assets.sunbird.tools/plugins/install-discord.sh | sh"
+
+# git
 alias staged-add="git add"
 alias staged-rm="git restore --staged"
+
+# webdev
+alias http_server="python -m http.server"
+
+# yt-dl
+alias yt-dl-best="yt-dlp -f bestvideo+bestaudio -t mp4"
 
 if status is-interactive
 # Commands to run in interactive sessions can go here

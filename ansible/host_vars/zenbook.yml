@@ -1,5 +1,9 @@
 # ansible/host_vars/zenook.yml -- Variables for host zenbook
 ---
+user: "quinten"
+root_user: "root"
+default_shell: "/bin/fish"
+
 gentoo_user: "quinten"
 gentoo_root_user: "root"
 gentoo_default_shell: "/bin/fish"

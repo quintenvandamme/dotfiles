@@ -7,6 +7,41 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "ssh_connections": [
+    {
+      "host": "n2",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/home/quinten"
+          ]
+        }
+      ]
+    },
+    {
+      "host": "n2-docker",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/var/home/quinten"
+          ]
+        }
+      ]
+    },
+    {
+      "host": "cube500",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/home/quinten"
+          ]
+        }
+      ]
+    }
+  ],
   "active_pane_modifiers": {
     "inactive_opacity": 1.0,
   },

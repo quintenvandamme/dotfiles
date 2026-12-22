@@ -1,6 +1,5 @@
 # ansible/roles/appimage/tasks/integrate.yml
 ---
-
 - name: Set per-AppImage paths
   ansible.builtin.set_fact:
     appimage_extract_dir: "{{ appimage_rootfs_dir }}/{{ appimage.name }}"
@@ -17,6 +16,45 @@
   tags:
     - appimage
     - appimage-integrate
+
+- name: "Create folder structure for AppImage integration"
+  tags:
+    - appimage
+    - appimage-integrate
+  block:
+    - name: "Create {{ appimage_dir }} directory"
+      ansible.builtin.file:
+        path: "{{ appimage_dir }}"
+        owner: "{{ user }}"
+        group: "{{ user }}"
+        state: directory
+        mode: "775"
+        recurse: true
+      tags:
+        - appimage
+        - appimage-integrate
+    - name: "Create {{ appimage_icons_dir }} directory"
+      ansible.builtin.file:
+        path: "{{ appimage_icons_dir }}"
+        owner: "{{ user }}"
+        group: "{{ user }}"
+        state: directory
+        mode: "775"
+        recurse: true
+      tags:
+        - appimage
+        - appimage-integrate
+    - name: "Create {{ appimage_applications_dir }} directory"
+      ansible.builtin.file:
+        path: "{{ appimage_applications_dir }}"
+        owner: "{{ user }}"
+        group: "{{ user }}"
+        state: directory
+        mode: "775"
+        recurse: true
+      tags:
+        - appimage
+        - appimage-integrate
 
 - name: "Integrate AppImage"
   tags:
@@ -89,13 +127,13 @@
     - name: Remove TryExec from desktop file
       ansible.builtin.lineinfile:
         path: "{{ appimage_applications_dir }}/{{ appimage_name_without_extension }}.desktop"
-        regexp: '^TryExec='
+        regexp: "^TryExec="
         state: absent
 
     - name: Set icon path in desktop file
       ansible.builtin.lineinfile:
         path: "{{ appimage_applications_dir }}/{{ appimage_name_without_extension }}.desktop"
-        regexp: '^Icon='
+        regexp: "^Icon="
         line: >-
           Icon={{ appimage_icons_dir }}/{{ appimage_name_without_extension }}{{
             (appimage_icon_files.files | sort(attribute='path') | first).path | splitext | last

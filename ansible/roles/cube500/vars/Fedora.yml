@@ -1,0 +1,38 @@
+system_packages:
+  - "git"
+  - "fastfetch"
+  - "eza"
+  - "ripgrep"
+  - "fd-find"
+  - "bat"
+  - "bat-extras"
+  - "btop"
+  - "du-dust"
+  - "nextcloud-client"
+  - "zellij"
+  - "fish"
+  - "starship"
+  - "zoxide"
+  - "fzf"
+  - "stow"
+  - "steam"
+  - "pipx"
+  - "rust"
+  - "cargo"
+  - "prismlauncher"
+  - "vercel-geist-fonts"
+  - "geistmono-nerd-fonts"
+  - "kitty"
+
+pipx_packages:
+  - name: "ansible"
+    install_deps: true
+
+cargo_packages:
+  - "r-matrix"
+  - "tree-sitter-cli"
+  - "tailspin"
+  - "sd"
+
+fisher_plugins:
+  - "PatrickF1/fzf.fish"

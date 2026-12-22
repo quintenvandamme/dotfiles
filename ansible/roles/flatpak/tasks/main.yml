@@ -2,39 +2,42 @@
 ---
 - name: "Add flatpak remotes"
   become: "{{ item.method == 'user' }}"
-  become_user: "{{ gentoo_user }}"
+  become_user: "{{ user }}"
   community.general.flatpak_remote:
     name: "{{ item.name }}"
     state: present
     flatpakrepo_url: "{{ item.url }}"
     method: "{{ item.method }}"
   with_items: "{{ flatpak_remotes }}"
+  when: flatpak_remotes is defined
   tags: flatpak
 
 - name: "Install flatpak packages from flathub"
   community.general.flatpak:
     name: "{{ flatpak_flathub_packages }}"
     state: present
+  when: flatpak_flathub_packages is defined
   tags:
     - flatpak
     - flathub
 
 - name: "Install custom flatpak packages"
   become: "{{ item.method == 'user' }}"
-  become_user: "{{ gentoo_user }}"
+  become_user: "{{ user }}"
   community.general.flatpak:
     name: "{{ item.name }}"
     remote: "{{ item.remote }}"
     method: "{{ item.method }}"
     state: present
   with_items: "{{ flatpak_custom_packages }}"
+  when: flatpak_custom_packages is defined
   tags:
     - flatpak
     - custom
 
 - name: "Download custom local flatpak files"
   become: true
-  become_user: "{{ gentoo_user }}"
+  become_user: "{{ user }}"
   ansible.builtin.get_url:
     url: "{{ item.url }}"
     dest: "/tmp/{{ item.name }}.flatpak"
@@ -42,6 +45,7 @@
   loop: "{{ flatpak_custom_package_files }}"
   loop_control:
     label: "{{ item.name }}"
+  when: flatpak_custom_package_files is defined
   tags:
     - flatpak
     - custom
@@ -53,6 +57,7 @@
     from_file: "/tmp/{{ item.name }}.flatpak"
     state: present
   with_items: "{{ flatpak_custom_package_files }}"
+  when: flatpak_custom_package_files is defined
   tags:
     - flatpak
     - custom
@@ -65,7 +70,7 @@
   block:
     - name: "Update all installed (system) Flatpak applications and runtimes"
       become: true
-      become_user: "{{ gentoo_user }}"
+      become_user: "{{ user }}"
       tags:
         - flatpak
         - update
@@ -79,7 +84,7 @@
 
     - name: "Update all installed (user) Flatpak applications and runtimes"
       become: true
-      become_user: "{{ gentoo_user }}"
+      become_user: "{{ user }}"
       tags:
         - flatpak
         - update

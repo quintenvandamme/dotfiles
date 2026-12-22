@@ -7,10 +7,11 @@
     - name: "Create git directory"
       ansible.builtin.file:
         path: "{{ git_dir }}"
-        owner: "{{ gentoo_user }}"
-        group: "{{ gentoo_user }}"
+        owner: "{{ user }}"
+        group: "{{ user }}"
         state: directory
         mode: "755"
+        recurse: false
       tags: git
 
     - name: "Check whether git repo destinations exist"
@@ -19,7 +20,7 @@
       loop: "{{ git_repos }}"
       register: git_repo_checks
       become: true
-      become_user: "{{ gentoo_user }}"
+      become_user: "{{ user }}"
       tags: git
 
     - name: "Clone git repos that are not already present"
@@ -32,5 +33,5 @@
       loop: "{{ git_repo_checks.results }}"
       when: not item.stat.exists
       become: true
-      become_user: "{{ gentoo_user }}"
+      become_user: "{{ user }}"
       tags: git

@@ -151,6 +151,7 @@
         owner: "{{ gentoo_user }}"
         group: "{{ gentoo_user }}"
         mode: "0644"
+      when: "'zenbook' in item.hosts"
       loop: "{{ ssh_keys }}"
 
     - name: "Install private SSH keys"
@@ -160,6 +161,7 @@
         owner: "{{ gentoo_user }}"
         group: "{{ gentoo_user }}"
         mode: "0600"
+      when: "'zenbook' in item.hosts"
       loop: "{{ ssh_keys }}"
 
 - name: "Configure shell"

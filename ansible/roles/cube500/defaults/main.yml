@@ -1,0 +1,3 @@
+user: "quinten"
+root_user: "root"
+default_shell: "/usr/bin/fish"
